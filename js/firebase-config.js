@@ -424,3 +424,63 @@ export function resetViewerSession() {
     localStorage.removeItem('viewer_session_id');
     console.log("Đã reset session ID");
 }
+
+// ========== RANKINGS FUNCTIONS (BẢNG XẾP HẠNG) ==========
+
+export const RANKINGS_COLLECTION = "rankings";
+
+// Lấy tất cả bảng xếp hạng
+export async function getAllRankings() {
+    try {
+        const snapshot = await getDocs(collection(db, RANKINGS_COLLECTION));
+        const rankings = {};
+        snapshot.forEach(doc => {
+            rankings[doc.id] = { id: doc.id, ...doc.data() };
+        });
+        return rankings;
+    } catch (error) {
+        console.error("Lỗi lấy bảng xếp hạng:", error);
+        return {};
+    }
+}
+
+// Lấy bảng xếp hạng theo giải đấu
+export async function getRankingByLeague(leagueId) {
+    try {
+        const rankingRef = doc(db, RANKINGS_COLLECTION, leagueId);
+        const snapshot = await getDoc(rankingRef);
+        if (snapshot.exists()) {
+            return { id: snapshot.id, ...snapshot.data() };
+        }
+        return null;
+    } catch (error) {
+        console.error("Lỗi lấy bảng xếp hạng theo giải:", error);
+        return null;
+    }
+}
+
+// Lưu bảng xếp hạng (thêm mới hoặc cập nhật)
+export async function saveRanking(leagueId, rankingData) {
+    try {
+        const rankingRef = doc(db, RANKINGS_COLLECTION, leagueId);
+        await setDoc(rankingRef, {
+            ...rankingData,
+            updatedAt: new Date().toISOString()
+        }, { merge: true });
+        return { success: true };
+    } catch (error) {
+        console.error("Lỗi lưu bảng xếp hạng:", error);
+        return { success: false, error: error.message };
+    }
+}
+
+// Xóa bảng xếp hạng
+export async function deleteRanking(leagueId) {
+    try {
+        await deleteDoc(doc(db, RANKINGS_COLLECTION, leagueId));
+        return { success: true };
+    } catch (error) {
+        console.error("Lỗi xóa bảng xếp hạng:", error);
+        return { success: false, error: error.message };
+    }
+}
