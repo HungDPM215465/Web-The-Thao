@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh mục - Thể Thao 24/7</title>
-    <meta name="description" content="Tin tức thể thao mới nhất theo danh mục">
     <link rel="stylesheet" href="css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Category page specific styles */
         .category-header {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             padding: 50px 0;
@@ -17,46 +15,21 @@
             color: white;
             text-align: center;
         }
-        .category-header h1 {
-            font-size: 40px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        .category-header p {
-            font-size: 16px;
-            opacity: 0.8;
-        }
-        .category-breadcrumb {
-            margin-bottom: 30px;
-            font-size: 14px;
-            color: #666;
-        }
-        .category-breadcrumb a {
-            color: #666;
-            text-decoration: none;
-        }
-        .category-breadcrumb a:hover {
-            color: #e94560;
-        }
-        .category-breadcrumb span {
-            color: #e94560;
-        }
-        .no-news {
-            text-align: center;
-            padding: 60px;
-            background: white;
-            border-radius: 12px;
-            color: #999;
-        }
-        @media (max-width: 768px) {
-            .category-header h1 {
-                font-size: 28px;
-            }
-        }
+        .category-header h1 { font-size: 40px; font-weight: 700; margin-bottom: 10px; }
+        .category-header p { font-size: 16px; opacity: 0.8; }
+        .category-breadcrumb { margin-bottom: 30px; font-size: 14px; color: #666; }
+        .category-breadcrumb a { color: #666; text-decoration: none; }
+        .category-breadcrumb a:hover { color: #e94560; }
+        .category-breadcrumb span { color: #e94560; }
+        .no-news { text-align: center; padding: 60px; background: white; border-radius: 12px; color: #999; }
+        .news-img { position: relative; height: 200px; overflow: hidden; }
+        .news-img img { width: 100%; height: 100%; object-fit: cover; }
+        .news-img .no-image { width: 100%; height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; }
+        .news-img .no-image i { font-size: 50px; color: white; opacity: 0.6; }
+        @media (max-width: 768px) { .category-header h1 { font-size: 28px; } }
     </style>
 </head>
 <body>
-    <!-- Top Bar -->
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
@@ -71,7 +44,6 @@
         </div>
     </div>
 
-    <!-- Main Navigation -->
     <nav class="main-nav">
         <div class="container">
             <div class="logo">
@@ -86,104 +58,81 @@
                 <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
                 <li><a href="category.html?cat=tennis">TENNIS</a></li>
                 <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
-                <li><a href="#">VIDEO</a></li>
-                <li><a href="#">BXH</a></li>
+                <li><a href="video.html">VIDEO</a></li>
+                <li><a href="bxh.html">BXH</a></li>
                 <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
             </ul>
             <div class="nav-right">
-                <div id="nav-auth">
-                    <a href="login.html" class="login-btn">ĐĂNG NHẬP</a>
-                </div>
+                <div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div>
             </div>
         </div>
     </nav>
 
-    <!-- Category Header -->
     <div class="category-header">
         <div class="container">
             <h1 id="category-title">BÓNG ĐÁ</h1>
-            <p id="category-desc">Cập nhật tin tức bóng đá mới nhất, nhanh nhất và chính xác nhất</p>
+            <p id="category-desc">Cập nhật tin tức bóng đá mới nhất</p>
         </div>
     </div>
 
-    <!-- Main Content -->
     <div class="container">
         <div class="category-breadcrumb">
             <a href="index.html">Trang chủ</a> / <span id="breadcrumb-cat">Bóng đá</span>
         </div>
 
         <div class="main-layout">
-            <!-- Main Content -->
             <div class="main-content">
                 <div class="news-grid" id="category-news">
                     <div class="loading-spinner">Đang tải tin tức...</div>
                 </div>
             </div>
 
-            <!-- Sidebar -->
             <div class="sidebar">
-                <!-- Hot News -->
                 <div class="widget">
                     <h3 class="widget-title">ĐỌC NHIỀU NHẤT</h3>
                     <div class="hot-news-list" id="hot-news">
                         <div class="loading">Đang tải...</div>
                     </div>
                 </div>
-
-                <!-- Newsletter -->
-                <div class="widget">
-                    <h3 class="widget-title">NHẬN BẢN TIN</h3>
-                    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Đăng ký để nhận tin tức mới nhất</p>
-                    <div class="search-box">
-                        <input type="email" placeholder="Email của bạn">
-                        <button>ĐK</button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <div class="footer-logo">
-                        <span>THỂ THAO 24/7</span>
-                    </div>
-                    <p>Trang tin thể thao hàng đầu Việt Nam. Cập nhật liên tục 24/7.</p>
+                    <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
+                    <p>Trang tin thể thao hàng đầu Việt Nam.</p>
                 </div>
-                <div class="footer-links">
-                    <h4>VỀ CHÚNG TÔI</h4>
-                    <ul>
-                        <li><a href="#">Giới thiệu</a></li>
-                        <li><a href="#">Liên hệ</a></li>
-                        <li><a href="#">Quảng cáo</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>CHUYÊN MỤC</h4>
-                    <ul>
-                        <li><a href="#">Bóng đá</a></li>
-                        <li><a href="#">Bóng rổ</a></li>
-                        <li><a href="#">Tennis</a></li>
-                    </ul>
-                </div>
+                <div class="footer-links"><h4>LIÊN KẾT</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="#">Liên hệ</a></li></ul></div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p>
-            </div>
+            <div class="footer-bottom"><p>© 2024 Thể Thao 24/7</p></div>
         </div>
     </footer>
 
     <script type="module">
-        import { getAllNews, auth, signOut, onAuthStateChanged } from './js/firebase-config.js';
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // Get category from URL
+        const firebaseConfig = {
+            apiKey: "AIzaSyDffskJlBaHD7ExltMtzGaz_seUB6B5Fok",
+            authDomain: "web-the-thao-deploy.firebaseapp.com",
+            projectId: "web-the-thao-deploy",
+            storageBucket: "web-the-thao-deploy.firebasestorage.app",
+            messagingSenderId: "630609952922",
+            appId: "1:630609952922:web:dc296d574f7ac2a4be9f23"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const ADMIN_EMAILS = ["admin@thethao.com", "kietle123vn@gmail.com"];
+
         const urlParams = new URLSearchParams(window.location.search);
         const category = urlParams.get('cat') || 'bong-da';
         
-        // Category mapping
         const categoryMap = {
             'bong-da': { name: 'BÓNG ĐÁ', desc: 'Tin tức bóng đá trong nước và quốc tế' },
             'bong-ro': { name: 'BÓNG RỔ', desc: 'Tin tức NBA và bóng rổ thế giới' },
@@ -193,20 +142,31 @@
         
         const currentCat = categoryMap[category] || categoryMap['bong-da'];
         
-        // Update page title
         document.getElementById('category-title').textContent = currentCat.name;
         document.getElementById('category-desc').textContent = currentCat.desc;
         document.getElementById('breadcrumb-cat').textContent = currentCat.name;
         document.title = `${currentCat.name} - Thể Thao 24/7`;
 
-        // Load news by category
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+        });
+
         async function loadCategoryNews() {
             const container = document.getElementById('category-news');
             container.innerHTML = '<div class="loading-spinner">Đang tải...</div>';
             
             try {
-                const allNews = await getAllNews();
+                const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+                const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                console.log("📰 Tất cả tin tức:", allNews.length);
+                console.log("🎯 Danh mục đang chọn:", category);
+                
+                // KHÔNG lọc status - lấy tất cả tin theo category
                 const filteredNews = allNews.filter(news => news.category === category);
+                
+                console.log(`✅ Tin tức danh mục ${category}:`, filteredNews.length);
                 
                 if (filteredNews.length === 0) {
                     container.innerHTML = `
@@ -218,40 +178,55 @@
                     return;
                 }
                 
-                container.innerHTML = filteredNews.map(news => `
-                    <div class="news-card">
-                        <div class="news-img">
-                            <div class="news-category">${getCategoryName(news.category)}</div>
-                        </div>
-                        <div class="news-content">
-                            <h3 class="news-title">
-                                <a href="news-detail.html?id=${news.id}">${escapeHtml(news.title)}</a>
-                            </h3>
-                            <p class="news-excerpt">${escapeHtml(news.description.substring(0, 150))}...</p>
-                            <div class="news-meta">
-                                <span>📅 ${formatDate(news.createdAt)}</span>
-                                <span>👁️ ${Math.floor(Math.random() * 1000)} lượt xem</span>
+                container.innerHTML = filteredNews.map(news => {
+                    let imageHtml = '';
+                    if (news.imageUrl && news.imageUrl !== '') {
+                        imageHtml = `<img src="${news.imageUrl}" alt="${escapeHtml(news.title)}">`;
+                    } else {
+                        imageHtml = `<div class="no-image"><i class="fas fa-newspaper"></i></div>`;
+                    }
+                    
+                    return `
+                        <div class="news-card">
+                            <div class="news-img">
+                                ${imageHtml}
+                                <div class="news-category">${getCategoryName(news.category)}</div>
+                            </div>
+                            <div class="news-content">
+                                <h3 class="news-title">
+                                    <a href="news-detail.html?id=${news.id}">${escapeHtml(news.title)}</a>
+                                </h3>
+                                <p class="news-excerpt">${escapeHtml(news.description?.substring(0, 150) || '')}...</p>
+                                <div class="news-meta">
+                                    <span>📅 ${formatDate(news.createdAt)}</span>
+                                    <span>👁️ ${formatNumber(news.views || 0)} lượt</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
                 
             } catch (error) {
-                container.innerHTML = '<div class="loading-spinner">Lỗi tải dữ liệu</div>';
+                console.error("Lỗi:", error);
+                container.innerHTML = `<div class="no-news"><p>Lỗi: ${error.message}</p></div>`;
             }
         }
 
-        // Load hot news
         async function loadHotNews() {
             const container = document.getElementById('hot-news');
-            const allNews = await getAllNews();
-            const hotNews = allNews.slice(0, 5);
-            container.innerHTML = hotNews.map((news, i) => `
-                <div class="hot-item">
-                    <div class="hot-number">${i+1}</div>
-                    <div class="hot-title">${escapeHtml(news.title)}</div>
-                </div>
-            `).join('');
+            try {
+                const snapshot = await getDocs(collection(db, "news"));
+                const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const hotNews = [...allNews].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+                container.innerHTML = hotNews.map((news, i) => `
+                    <div class="hot-item" onclick="window.location.href='news-detail.html?id=${news.id}'">
+                        <div class="hot-number">${i+1}</div>
+                        <div class="hot-title">${escapeHtml(news.title)}</div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                container.innerHTML = '<div class="loading">Lỗi tải dữ liệu</div>';
+            }
         }
 
         function getCategoryName(cat) {
@@ -265,45 +240,34 @@
             return date.toLocaleDateString('vi-VN');
         }
 
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m]));
         }
 
-        // Display current date
-        const dateElement = document.getElementById('current-date');
-        if (dateElement) {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            dateElement.textContent = new Date().toLocaleDateString('vi-VN', options);
-        }
-
-        // Auth state
-        function updateAuthUI(user) {
+        onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
             const navAdmin = document.getElementById('nav-admin');
-            if (user) {
-                const isAdmin = user.email === 'admin@thethao.com' || user.email === 'kietle123vn@gmail.com';
-                navAuth.innerHTML = `
-                    <div class="user-dropdown">
-                        <span class="user-name">${user.email.split('@')[0]}</span>
-                        <button onclick="handleLogout()" class="logout-btn-header">Đăng xuất</button>
-                    </div>
-                `;
-                if (navAdmin) navAdmin.style.display = isAdmin ? 'block' : 'none';
-            } else {
-                navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
-                if (navAdmin) navAdmin.style.display = 'none';
+            if (navAuth) {
+                if (user) {
+                    const isAdmin = ADMIN_EMAILS.includes(user.email);
+                    navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]}</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
+                    if (navAdmin) navAdmin.style.display = isAdmin ? 'block' : 'none';
+                } else {
+                    navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
+                    if (navAdmin) navAdmin.style.display = 'none';
+                }
             }
-        }
-
-        window.handleLogout = async () => {
-            await signOut(auth);
-            window.location.href = 'index.html';
-        };
-
-        onAuthStateChanged(auth, updateAuthUI);
+        });
         
-        // Initialize
+        window.logout = async () => { await signOut(auth); window.location.href = 'index.html'; };
+        
         loadCategoryNews();
         loadHotNews();
     </script>
