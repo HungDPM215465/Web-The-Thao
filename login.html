@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Thể Thao 24/7</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background decoration */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -250px;
+            left: -250px;
+        }
+
+        /* Sports icons decoration */
+        .sports-icon {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 120px;
+            color: white;
+        }
+
+        .icon-1 { top: 10%; left: 5%; transform: rotate(-15deg); }
+        .icon-2 { bottom: 15%; right: 8%; transform: rotate(10deg); }
+        .icon-3 { top: 40%; right: 3%; transform: rotate(25deg); font-size: 80px; }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-wrapper {
+            display: flex;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            min-height: 600px;
+        }
+
+        /* Left side - Info panel */
+        .auth-info {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 50px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .auth-logo i {
+            font-size: 40px;
+            color: #e94560;
+        }
+
+        .auth-logo span {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .auth-info h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .auth-info p {
+            font-size: 16px;
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .feature-list li i {
+            width: 24px;
+            height: 24px;
+            background: rgba(233,69,96,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #e94560;
+        }
+
+        .sports-quote {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-style: italic;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Right side - Form panel */
+        .auth-form {
+            flex: 1;
+            padding: 50px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .input-group .input-wrapper {
+            position: relative;
+        }
+
+        .input-group .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid #eef2f6;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233,69,96,0.1);
+        }
+
+        .input-group input.error {
+            border-color: #dc3545;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .remember-me input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #e94560;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: #c73e54;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-login:hover {
+            background: #c73e54;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233,69,96,0.3);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 25px 0;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eef2f6;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 2px solid #eef2f6;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .social-btn:hover {
+            border-color: #e94560;
+            background: #fef2f4;
+        }
+
+        .social-btn.google i { color: #db4437; }
+        .social-btn.facebook i { color: #1877f2; }
+
+        .register-link {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .register-link a {
+            color: #e94560;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid white;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 992px) {
+            .auth-wrapper {
+                flex-direction: column;
+            }
+            .auth-info {
+                text-align: center;
+            }
+            .feature-list {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-form {
+                padding: 30px 25px;
+            }
+            .form-header h3 {
+                font-size: 24px;
+            }
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sports-icon icon-1"><i class="fas fa-futbol"></i></div>
+    <div class="sports-icon icon-2"><i class="fas fa-basketball-ball"></i></div>
+    <div class="sports-icon icon-3"><i class="fas fa-tennis-ball"></i></div>
+
+    <div class="auth-container">
+        <div class="auth-wrapper">
+            <!-- Left Panel -->
+            <div class="auth-info">
+                <div>
+                    <div class="auth-logo">
+                        <i class="fas fa-futbol"></i>
+                        <span>THỂ THAO 24/7</span>
+                    </div>
+                    <h2>Chào mừng<br>trở lại! 👋</h2>
+                    <p>Đăng nhập để cập nhật tin tức thể thao mới nhất và trải nghiệm nhiều tính năng hấp dẫn.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Tin tức nóng hổi 24/7</li>
+                        <li><i class="fas fa-check"></i> Video highlight trận đấu</li>
+                        <li><i class="fas fa-check"></i> Bình luận và thảo luận</li>
+                        <li><i class="fas fa-check"></i> Lưu bài viết yêu thích</li>
+                    </ul>
+                </div>
+                <div class="sports-quote">
+                    <i class="fas fa-quote-left"></i> Thể thao là niềm đam mê, là cuộc sống
+                </div>
+            </div>
+
+            <!-- Right Panel - Login Form -->
+            <div class="auth-form">
+                <div class="form-header">
+                    <h3>Đăng nhập</h3>
+                    <p>Nhập thông tin tài khoản của bạn</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" placeholder="example@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Mật khẩu</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember"> Ghi nhớ đăng nhập
+                        </label>
+                        <a href="#" class="forgot-link">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </button>
+
+                    <div class="register-link">
+                        Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+                    </div>
+
+                    <div id="message" class="message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth } from './js/firebase-config.js';
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const messageDiv = document.getElementById('message');
+        const rememberCheckbox = document.getElementById('remember');
+
+        // Load saved email
+        if (localStorage.getItem('savedEmail')) {
+            emailInput.value = localStorage.getItem('savedEmail');
+            rememberCheckbox.checked = true;
+        }
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message show ${type}`;
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 4000);
+        }
+
+        function setLoading(isLoading) {
+            if (isLoading) {
+                loginBtn.disabled = true;
+                loginBtn.innerHTML = '<span class="loading-spinner"></span> Đang xử lý...';
+            } else {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Đăng nhập';
+            }
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!email || !password) {
+                showMessage('Vui lòng nhập đầy đủ email và mật khẩu!', 'error');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Save email if remember me checked
+                if (rememberCheckbox.checked) {
+                    localStorage.setItem('savedEmail', email);
+                } else {
+                    localStorage.removeItem('savedEmail');
+                }
+
+                showMessage('Đăng nhập thành công! Đang chuyển hướng...', 'success');
+
+                // Chuyển hướng theo role
+                setTimeout(() => {
+                    if (email === 'admin@thethao.com') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }, 1500);
+
+            } catch (error) {
+                let errorMessage = 'Đăng nhập thất bại!';
+                if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found') {
+                    errorMessage = 'Email hoặc mật khẩu không đúng!';
+                } else if (error.code === 'auth/too-many-requests') {
+                    errorMessage = 'Quá nhiều lần thử, vui lòng thử lại sau!';
+                }
+                showMessage(errorMessage, 'error');
+                setLoading(false);
+            }
+        });
+
+        // Demo account helper
+        const demoHint = document.createElement('div');
+        demoHint.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.8); color: white; padding: 10px 15px; border-radius: 10px; font-size: 12px; z-index: 999; cursor: pointer;';
+        demoHint.innerHTML = '📝 Tài khoản demo: <strong>admin@thethao.com</strong> / <strong>admin123456</strong>';
+        demoHint.onclick = () => {
+            emailInput.value = 'admin@thethao.com';
+            passwordInput.value = 'admin123456';
+        };
+        document.body.appendChild(demoHint);
+    </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thể Thao 24/7 - Trang tin thể thao số 1 Việt Nam</title>
+    <meta name="description" content="Tin tức thể thao mới nhất: Bóng đá, Tennis, Bóng rổ, Video highlight, Lịch thi đấu, Bảng xếp hạng">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span>
+                <span>Tin thể thao cập nhật 24/7</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">⚽</span>
+                    <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">TRANG CHỦ</a></li>
+                <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
+                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
+                <li><a href="category.html?cat=tennis">TENNIS</a></li>
+                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
+                <li><a href="video.html">📹 VIDEO</a></li>
+                <li><a href="bxh.html">📊 BXH</a></li>
+                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
+            </ul>
+            <div class="nav-right">
+                <div id="nav-auth">
+                    <a href="login.html" class="login-btn">ĐĂNG NHẬP</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREAKING NEWS -->
+    <div class="breaking-news">
+        <div class="container">
+            <div class="breaking-label">TIN NÓNG</div>
+            <div class="breaking-ticker" id="breaking-ticker">
+                <div class="ticker-item">Việt Nam thắng đậm 3-0 trong trận giao hữu</div>
+                <div class="ticker-item">Messi đoạt giải Cầu thủ xuất sắc nhất tháng</div>
+                <div class="ticker-item">Real Madrid chuẩn bị chiêu mộ siêu sao người Pháp</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-main" id="hero-main">
+                    <!-- Hero slider sẽ load bằng JS -->
+                </div>
+                <div class="hero-side" id="hero-side">
+                    <!-- Side news -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="main-layout">
+            <!-- LEFT CONTENT -->
+            <div class="main-content">
+                <div class="section-header">
+                    <h2 class="section-title">TIN NỔI BẬT</h2>
+                    <div class="section-tabs">
+                        <button class="tab-btn active" data-category="all">Tất cả</button>
+                        <button class="tab-btn" data-category="bong-da">Bóng đá</button>
+                        <button class="tab-btn" data-category="bong-ro">Bóng rổ</button>
+                        <button class="tab-btn" data-category="tennis">Tennis</button>
+                    </div>
+                </div>
+
+                <div class="news-grid" id="news-grid">
+                    <div class="loading-spinner">Đang tải tin tức...</div>
+                </div>
+
+                <div class="load-more">
+                    <button id="loadMoreBtn" class="btn-load-more">XEM THÊM</button>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <div class="sidebar">
+                <!-- Search Widget -->
+                <div class="widget widget-search">
+                    <h3 class="widget-title">TÌM KIẾM</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức...">
+                        <button id="searchSubmit"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <!-- Hot News Widget -->
+                <div class="widget widget-hot">
+                    <h3 class="widget-title">ĐỌC NHIỀU NHẤT</h3>
+                    <div class="hot-news-list" id="hot-news">
+                        <div class="loading">Đang tải...</div>
+                    </div>
+                </div>
+
+                <!-- Match Schedule Widget -->
+                <div class="widget widget-matches">
+                    <h3 class="widget-title">LỊCH THI ĐẤU</h3>
+                    <div class="match-list">
+                        <div class="match-item">
+                            <div class="match-time">19:00 - 21/12</div>
+                            <div class="match-teams">
+                                <span>Việt Nam</span>
+                                <span>vs</span>
+                                <span>Thái Lan</span>
+                            </div>
+                            <div class="match-league">Giao hữu quốc tế</div>
+                        </div>
+                        <div class="match-item">
+                            <div class="match-time">22:00 - 21/12</div>
+                            <div class="match-teams">
+                                <span>Real Madrid</span>
+                                <span>vs</span>
+                                <span>Barcelona</span>
+                            </div>
+                            <div class="match-league">La Liga</div>
+                        </div>
+                        <div class="match-item">
+                            <div class="match-time">02:00 - 22/12</div>
+                            <div class="match-teams">
+                                <span>Man City</span>
+                                <span>vs</span>
+                                <span>Liverpool</span>
+                            </div>
+                            <div class="match-league">Ngoại hạng Anh</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standings Widget -->
+                <div class="widget widget-standings">
+                    <h3 class="widget-title">BXH NGOẠI HẠNG ANH</h3>
+                    <div class="standing-list">
+                        <div class="standing-item"><span>1</span> Arsenal <span>45</span></div>
+                        <div class="standing-item"><span>2</span> Liverpool <span>42</span></div>
+                        <div class="standing-item"><span>3</span> Man City <span>40</span></div>
+                        <div class="standing-item"><span>4</span> Chelsea <span>38</span></div>
+                        <div class="standing-item"><span>5</span> Tottenham <span>36</span></div>
+                    </div>
+                </div>
+
+                <!-- Social Widget -->
+                <div class="widget widget-social">
+                    <h3 class="widget-title">THEO DÕI</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+                        <a href="#" class="social-yt"><i class="fab fa-youtube"></i> YouTube</a>
+                        <a href="#" class="social-tt"><i class="fab fa-tiktok"></i> TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <span>THỂ THAO 24/7</span>
+                    </div>
+                    <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
+                    <p><i class="fas fa-envelope"></i> contact@thethao247.com</p>
+                    <p><i class="fas fa-phone"></i> 1900 1234</p>
+                </div>
+                <div class="footer-links">
+                    <h4>VỀ CHÚNG TÔI</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Quảng cáo</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CHUYÊN MỤC</h4>
+                    <ul>
+                        <li><a href="#">Bóng đá</a></li>
+                        <li><a href="#">Bóng rổ</a></li>
+                        <li><a href="#">Tennis</a></li>
+                        <li><a href="#">Video</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CHÍNH SÁCH</h4>
+                    <ul>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Khiếu nại bản quyền</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

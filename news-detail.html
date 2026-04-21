@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết tin tức - Thể Thao 24/7</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span>
+                <span>Tin thể thao cập nhật 24/7</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">⚽</span>
+                    <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
+                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
+                <li><a href="category.html?cat=tennis">TENNIS</a></li>
+                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
+                <li><a href="video.html"><i class="fas fa-video"></i> VIDEO</a></li>
+                <li><a href="bxh.html"><i class="fas fa-chart-line"></i> BXH</a></li>
+                <li id="nav-admin" style="display:none;"><a href="admin.html"><i class="fas fa-shield-alt"></i> QUẢN TRỊ</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+                <div id="nav-auth">
+                    <a href="login.html" class="login-btn"><i class="fas fa-user"></i> ĐĂNG NHẬP</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <button class="search-modal-close" id="searchModalClose"><i class="fas fa-times"></i></button>
+            <input type="text" id="searchModalInput" placeholder="Tìm kiếm tin tức...">
+            <button id="searchModalSubmit"><i class="fas fa-search"></i> Tìm kiếm</button>
+        </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html"><i class="fas fa-home"></i> Trang chủ</a>
+            <span><i class="fas fa-chevron-right"></i></span>
+            <span id="breadcrumb-category">Tin tức</span>
+            <span><i class="fas fa-chevron-right"></i></span>
+            <span id="breadcrumb-title">Chi tiết</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="detail-layout">
+            <!-- LEFT CONTENT -->
+            <div class="detail-main">
+                <div id="news-detail-container">
+                    <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Đang tải bài viết...</div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <div class="detail-sidebar">
+                <!-- Author Info -->
+                <div class="widget author-widget" id="author-widget" style="display:none;">
+                    <div class="author-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Tác giả</h4>
+                        <p id="author-name"></p>
+                        <span id="author-date"></span>
+                    </div>
+                </div>
+
+                <!-- Share Widget -->
+                <div class="widget share-widget">
+                    <h3 class="widget-title"><i class="fas fa-share-alt"></i> CHIA SẺ</h3>
+                    <div class="share-buttons">
+                        <button class="share-btn share-fb" id="shareFB"><i class="fab fa-facebook-f"></i> Facebook</button>
+                        <button class="share-btn share-x" id="shareX"><i class="fab fa-x"></i></button>
+                        <button class="share-btn share-copy" id="shareCopy"><i class="fas fa-link"></i> Sao chép link</button>
+                    </div>
+                </div>
+
+                <!-- Hot News -->
+                <div class="widget">
+                    <h3 class="widget-title"><i class="fas fa-fire"></i> ĐỌC NHIỀU NHẤT</h3>
+                    <div class="hot-news-list" id="hot-news-sidebar">
+                        <div class="loading">Đang tải...</div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="widget newsletter-widget">
+                    <h3 class="widget-title"><i class="fas fa-envelope"></i> NHẬN TIN MỚI</h3>
+                    <p>Đăng ký nhận bản tin hàng ngày</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="newsletterEmail" placeholder="Email của bạn">
+                        <button id="newsletterSubmit">Đăng ký</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RELATED NEWS SECTION -->
+    <div class="related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-newspaper"></i> TIN LIÊN QUAN</h2>
+            </div>
+            <div class="related-grid" id="related-news">
+                <div class="loading-spinner">Đang tải tin liên quan...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMENT SECTION -->
+    <div class="comment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-comments"></i> BÌNH LUẬN</h2>
+            </div>
+            <div class="comment-box">
+                <!-- Khi chưa đăng nhập -->
+                <div id="comment-login-required" style="display: none;">
+                    <p><i class="fas fa-lock"></i> Vui lòng <a href="login.html">đăng nhập</a> để bình luận</p>
+                </div>
+                
+                <!-- Khi đã đăng nhập -->
+                <div id="comment-form-container" style="display: none;">
+                    <textarea id="commentInput" rows="4" placeholder="Viết bình luận của bạn... (Nhấn Ctrl+Enter để gửi)"></textarea>
+                    <button id="submitComment"><i class="fas fa-paper-plane"></i> Gửi bình luận</button>
+                </div>
+                
+                <!-- Danh sách bình luận -->
+                <div id="comments-list">
+                    <div class="comments-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Đang tải bình luận...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚽</span>
+                        <span>THỂ THAO 24/7</span>
+                    </div>
+                    <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> 0347808685</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>VỀ CHÚNG TÔI</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Quảng cáo</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CHUYÊN MỤC</h4>
+                    <ul>
+                        <li><a href="category.html?cat=bong-da">Bóng đá</a></li>
+                        <li><a href="category.html?cat=bong-ro">Bóng rổ</a></li>
+                        <li><a href="category.html?cat=tennis">Tennis</a></li>
+                        <li><a href="category.html?cat=khac">Thể thao khác</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CHÍNH SÁCH</h4>
+                    <ul>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Khiếu nại bản quyền</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/news-detail.js"></script>
+</body>
+</html>

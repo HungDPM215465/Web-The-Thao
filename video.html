@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video - Thể Thao 24/7</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 40px; margin-bottom: 10px; }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .video-card:hover { transform: translateY(-5px); }
+        .video-thumb {
+            background: #1a1a2e;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .video-thumb i { font-size: 60px; color: white; opacity: 0.8; }
+        .play-btn {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #e94560;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .play-btn:hover { transform: scale(1.1); }
+        .play-btn i { font-size: 24px; color: white; margin-left: 5px; }
+        .video-info { padding: 15px; }
+        .video-info h3 { font-size: 16px; margin-bottom: 8px; }
+        .video-info p { color: #999; font-size: 12px; }
+        .coming-banner {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span>
+                <span>Tin thể thao cập nhật 24/7</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">⚽</span>
+                    <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
+                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
+                <li><a href="category.html?cat=tennis">TENNIS</a></li>
+                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
+                <li><a href="video.html" class="active">VIDEO</a></li>
+                <li><a href="bxh.html">BXH</a></li>
+                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
+            </ul>
+            <div class="nav-right">
+                <div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>📹 VIDEO NỔI BẬT</h1>
+            <p>Highlights trận đấu, phỏng vấn, tin tức thể thao</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumb">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="video-info">
+                    <h3>Highlights: Việt Nam 3-0 Thái Lan | Giao hữu quốc tế</h3>
+                    <p><i class="far fa-eye"></i> 15.234 lượt xem • 2 ngày trước</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumb">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="video-info">
+                    <h3>Tổng hợp bàn thắng Ngoại hạng Anh tuần qua</h3>
+                    <p><i class="far fa-eye"></i> 28.451 lượt xem • 5 ngày trước</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumb">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="video-info">
+                    <h3>Phỏng vấn Messi sau chiến thắng</h3>
+                    <p><i class="far fa-eye"></i> 42.890 lượt xem • 1 tuần trước</p>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumb">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="video-info">
+                    <h3>Real Madrid 4-0 Barcelona | Siêu kinh điển</h3>
+                    <p><i class="far fa-eye"></i> 125.678 lượt xem • 2 tuần trước</p>
+                </div>
+            </div>
+        </div>
+        <div class="coming-banner">
+            <i class="fas fa-video" style="font-size: 50px; color: #e94560; margin-bottom: 15px; display: block;"></i>
+            <h3>Thêm video đang được cập nhật</h3>
+            <p style="color: #666;">Theo dõi để không bỏ lỡ những video hấp dẫn nhất</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
+                    <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
+                </div>
+                <div class="footer-links"><h4>VỀ CHÚNG TÔI</h4><ul><li><a href="#">Giới thiệu</a></li><li><a href="#">Liên hệ</a></li></ul></div>
+                <div class="footer-links"><h4>CHUYÊN MỤC</h4><ul><li><a href="#">Bóng đá</a></li><li><a href="#">Bóng rổ</a></li><li><a href="#">Tennis</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p></div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script>
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    </script>
+</body>
+</html>

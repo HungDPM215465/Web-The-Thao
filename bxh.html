@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXH - Thể Thao 24/7</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 { font-size: 40px; margin-bottom: 10px; }
+        .league-section { margin-bottom: 40px; }
+        .league-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #e94560;
+        }
+        .standing-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .standing-table table { width: 100%; border-collapse: collapse; }
+        .standing-table th, .standing-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eef2f6; }
+        .standing-table th { background: #f8f9fa; font-weight: 600; font-size: 13px; }
+        .standing-table tr:hover { background: #fafbfc; }
+        .standing-table td:first-child { font-weight: 700; width: 50px; }
+        .standing-table td:nth-child(2) { font-weight: 600; }
+        .standing-table td:last-child { font-weight: 700; color: #e94560; width: 60px; text-align: center; }
+        .champion { color: #ffd700; }
+        .ucl { color: #2ecc71; }
+        .relegation { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left"><span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span><span>Tin thể thao cập nhật 24/7</span></div>
+            <div class="top-bar-right"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="container">
+            <div class="logo"><a href="index.html"><span class="logo-icon">⚽</span><span>THỂ THAO <span class="logo-highlight">24/7</span></span></a></div>
+            <ul class="nav-menu">
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
+                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
+                <li><a href="category.html?cat=tennis">TENNIS</a></li>
+                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
+                <li><a href="video.html">VIDEO</a></li>
+                <li><a href="bxh.html" class="active">BXH</a></li>
+                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
+            </ul>
+            <div class="nav-right"><div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div></div>
+        </div>
+    </nav>
+
+    <div class="page-header"><div class="container"><h1>🏆 BẢNG XẾP HẠNG</h1><p>Cập nhật bảng xếp hạng các giải đấu hàng đầu</p></div></div>
+
+    <div class="container">
+        <!-- Ngoại hạng Anh -->
+        <div class="league-section">
+            <h2 class="league-title">⚽ Ngoại hạng Anh - 2024/25</h2>
+            <div class="standing-table">
+                <table>
+                    <thead><tr><th>#</th><th>Đội bóng</th><th>Trận</th><th>Thắng</th><th>Hòa</th><th>Thua</th><th>+/-</th><th>Điểm</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>🏆 Arsenal</td><td>38</td><td>28</td><td>5</td><td>5</td><td>+62</td><td>89</td></tr>
+                        <tr><td>2</td><td>Manchester City</td><td>38</td><td>27</td><td>4</td><td>7</td><td>+54</td><td>85</td></tr>
+                        <tr><td>3</td><td>Liverpool</td><td>38</td><td>24</td><td>10</td><td>4</td><td>+45</td><td>82</td></tr>
+                        <tr><td>4</td><td>Aston Villa</td><td>38</td><td>20</td><td>8</td><td>10</td><td>+15</td><td>68</td></tr>
+                        <tr><td>5</td><td>Tottenham</td><td>38</td><td>19</td><td>6</td><td>13</td><td>+13</td><td>63</td></tr>
+                        <tr><td>6</td><td>Chelsea</td><td>38</td><td>18</td><td>9</td><td>11</td><td>+14</td><td>63</td></tr>
+                        <tr><td>7</td><td>Newcastle</td><td>38</td><td>18</td><td>6</td><td>14</td><td>+23</td><td>60</td></tr>
+                        <tr><td>8</td><td>Man United</td><td>38</td><td>18</td><td>6</td><td>14</td><td>-1</td><td>60</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- La Liga -->
+        <div class="league-section">
+            <h2 class="league-title">🇪🇸 La Liga - 2024/25</h2>
+            <div class="standing-table">
+                <table>
+                    <thead><tr><th>#</th><th>Đội bóng</th><th>Trận</th><th>Thắng</th><th>Hòa</th><th>Thua</th><th>+/-</th><th>Điểm</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>🏆 Real Madrid</td><td>38</td><td>29</td><td>8</td><td>1</td><td>+61</td><td>95</td></tr>
+                        <tr><td>2</td><td>Barcelona</td><td>38</td><td>26</td><td>7</td><td>5</td><td>+35</td><td>85</td></tr>
+                        <tr><td>3</td><td>Girona</td><td>38</td><td>25</td><td>6</td><td>7</td><td>+39</td><td>81</td></tr>
+                        <tr><td>4</td><td>Atlético Madrid</td><td>38</td><td>24</td><td>4</td><td>10</td><td>+27</td><td>76</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Serie A -->
+        <div class="league-section">
+            <h2 class="league-title">🇮🇹 Serie A - 2024/25</h2>
+            <div class="standing-table">
+                <table>
+                    <thead><tr><th>#</th><th>Đội bóng</th><th>Trận</th><th>Thắng</th><th>Hòa</th><th>Thua</th><th>+/-</th><th>Điểm</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>🏆 Inter Milan</td><td>38</td><td>29</td><td>7</td><td>2</td><td>+67</td><td>94</td></tr>
+                        <tr><td>2</td><td>AC Milan</td><td>38</td><td>22</td><td>9</td><td>7</td><td>+27</td><td>75</td></tr>
+                        <tr><td>3</td><td>Juventus</td><td>38</td><td>19</td><td>14</td><td>5</td><td>+23</td><td>71</td></tr>
+                        <tr><td>4</td><td>Bologna</td><td>38</td><td>18</td><td>14</td><td>6</td><td>+22</td><td>68</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about"><div class="footer-logo"><span>THỂ THAO 24/7</span></div><p>Trang tin thể thao điện tử hàng đầu Việt Nam.</p></div>
+                <div class="footer-links"><h4>LIÊN KẾT</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="#">Liên hệ</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© 2024 Thể Thao 24/7</p></div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script>
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    </script>
+</body>
+</html>
