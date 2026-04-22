@@ -1608,3 +1608,21 @@ body {
         padding: 3px 10px;
     }
 }
+
+/* Active menu highlight */
+.nav-menu li a.active {
+    color: #e94560;
+    font-weight: 700;
+    position: relative;
+}
+
+.nav-menu li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e94560;
+    border-radius: 2px;
+}

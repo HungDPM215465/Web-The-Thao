@@ -9,9 +9,162 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* ========== CSS TÙY CHỈNH - ẢNH TO, BỐ CỤC ĐẸP ========== */
-        
-        /* Hero Section */
+        /* Toàn bộ CSS giữ nguyên như file của bạn */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .top-bar {
+            background: #1a1a2e;
+            color: #aaa;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-bar-left span {
+            margin-right: 20px;
+        }
+        .top-bar-left i {
+            margin-right: 5px;
+            color: #e94560;
+        }
+        .top-bar-right a {
+            color: #aaa;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .top-bar-right a:hover {
+            color: #e94560;
+        }
+
+        .main-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        .logo-highlight {
+            color: #e94560;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #e94560;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .login-btn {
+            background: #e94560;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .login-btn:hover {
+            background: #c73e54;
+        }
+
+        .breaking-wrapper {
+            background: #1a1a2e;
+            margin-bottom: 30px;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        .breaking-container {
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .breaking-label {
+            background: #e94560;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .breaking-ticker {
+            flex: 1;
+            overflow: hidden;
+            padding: 12px 0;
+        }
+        .breaking-track {
+            display: flex;
+            animation: tickerScroll 30s linear infinite;
+            white-space: nowrap;
+        }
+        .breaking-item {
+            padding: 0 40px;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .breaking-item:hover {
+            color: #e94560;
+        }
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .breaking-wrapper:hover .breaking-track {
+            animation-play-state: paused;
+        }
+
         .hero-section {
             margin: 30px 0;
         }
@@ -22,7 +175,7 @@
         }
         .hero-main {
             background: linear-gradient(135deg, #1a1a2e, #16213e);
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
             position: relative;
             height: 460px;
@@ -31,6 +184,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
         }
         .hero-overlay {
             position: absolute;
@@ -51,7 +205,7 @@
             margin-bottom: 10px;
         }
         .hero-title {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
             margin-bottom: 10px;
             line-height: 1.3;
@@ -59,6 +213,10 @@
         .hero-desc {
             font-size: 14px;
             opacity: 0.9;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .hero-side {
             display: flex;
@@ -67,13 +225,14 @@
         }
         .hero-side-item {
             background: white;
-            border-radius: 14px;
+            border-radius: 16px;
             display: flex;
             gap: 15px;
             padding: 15px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             transition: transform 0.3s;
             cursor: pointer;
+            height: 100%;
         }
         .hero-side-item:hover {
             transform: translateX(5px);
@@ -82,16 +241,18 @@
             width: 110px;
             height: 85px;
             background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            flex-shrink: 0;
         }
         .hero-side-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
         }
         .hero-side-img i {
             font-size: 35px;
@@ -100,30 +261,34 @@
         }
         .hero-side-content {
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .hero-side-content h4 {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .hero-side-content small {
             color: #999;
-            font-size: 12px;
+            font-size: 11px;
         }
 
-        /* News Grid - 2 cột */
         .news-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 30px;
             margin-bottom: 40px;
         }
-
-        /* Card tin tức */
         .news-card {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             transition: transform 0.3s, box-shadow 0.3s;
@@ -134,18 +299,20 @@
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(0,0,0,0.12);
         }
-
-        /* Ảnh to hơn */
         .news-img {
             position: relative;
-            height: 240px;
+            height: 200px;
             overflow: hidden;
             background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .news-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             transition: transform 0.4s;
         }
         .news-card:hover .news-img img {
@@ -159,37 +326,38 @@
             justify-content: center;
         }
         .news-img .no-image i {
-            font-size: 60px;
+            font-size: 50px;
             color: white;
             opacity: 0.6;
         }
-
-        /* Category badge */
         .news-category {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 12px;
+            left: 12px;
             background: #e94560;
             color: white;
-            padding: 5px 14px;
-            border-radius: 30px;
-            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
             font-weight: 600;
             z-index: 2;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
         }
-
-        /* Nội dung */
         .news-content {
-            padding: 22px;
+            padding: 18px;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
         .news-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .news-title a {
             text-decoration: none;
@@ -201,9 +369,9 @@
         }
         .news-excerpt {
             color: #666;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
@@ -211,42 +379,41 @@
         }
         .news-meta {
             display: flex;
-            gap: 20px;
-            font-size: 13px;
+            gap: 15px;
+            font-size: 12px;
             color: #999;
             margin-top: auto;
-            padding-top: 15px;
+            padding-top: 12px;
             border-top: 1px solid #f0f0f0;
         }
         .news-meta i {
-            margin-right: 6px;
+            margin-right: 4px;
         }
 
-        /* Section Header */
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px;
             border-bottom: 2px solid #e94560;
-            padding-bottom: 12px;
+            padding-bottom: 10px;
         }
         .section-title {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             color: #1a1a2e;
         }
         .section-tabs {
             display: flex;
-            gap: 12px;
+            gap: 10px;
         }
         .tab-btn {
             background: none;
             border: none;
-            padding: 6px 18px;
+            padding: 5px 16px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
             border-radius: 30px;
             transition: all 0.2s;
             color: #666;
@@ -255,11 +422,7 @@
             background: #e94560;
             color: white;
         }
-        .tab-btn:hover:not(.active) {
-            background: #f0f0f0;
-        }
 
-        /* Load More */
         .load-more {
             text-align: center;
             margin: 30px 0 50px;
@@ -268,88 +431,37 @@
             background: white;
             color: #e94560;
             border: 2px solid #e94560;
-            padding: 12px 35px;
+            padding: 10px 30px;
             border-radius: 40px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
-            font-size: 15px;
+            font-size: 14px;
         }
         .btn-load-more:hover {
             background: #e94560;
             color: white;
         }
 
-        /* Sidebar Widgets */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            margin: 40px 0 60px;
+        }
         .widget {
             background: white;
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 30px;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
         .widget-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-bottom: 15px;
             border-left: 4px solid #e94560;
-            padding-left: 14px;
-        }
-        .hot-item {
-            display: flex;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid #eee;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .hot-item:hover .hot-title {
-            color: #e94560;
-        }
-        .hot-number {
-            font-size: 22px;
-            font-weight: 800;
-            color: #e94560;
-            min-width: 38px;
-        }
-        .hot-title {
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 1.45;
-            color: #1a1a2e;
-        }
-        .match-item {
-            padding: 14px 0;
-            border-bottom: 1px solid #eee;
-        }
-        .match-time {
-            font-size: 12px;
-            color: #e94560;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        .match-teams {
-            font-weight: 700;
-            margin: 8px 0;
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-        }
-        .match-league {
-            font-size: 12px;
-            color: #999;
-        }
-        .standing-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            font-size: 14px;
-        }
-        .standing-item span:first-child {
-            font-weight: 700;
-            color: #e94560;
-            width: 35px;
+            padding-left: 12px;
         }
         .search-box {
             display: flex;
@@ -357,30 +469,170 @@
         }
         .search-box input {
             flex: 1;
-            padding: 12px;
+            padding: 10px;
             border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 14px;
+            border-radius: 12px;
+            font-size: 13px;
         }
         .search-box button {
             background: #e94560;
             border: none;
-            padding: 0 20px;
-            border-radius: 10px;
+            padding: 0 18px;
+            border-radius: 12px;
             color: white;
             cursor: pointer;
         }
+        .hot-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .hot-item:hover .hot-title {
+            color: #e94560;
+        }
+        .hot-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: #e94560;
+            min-width: 35px;
+        }
+        .hot-title {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #1a1a2e;
+        }
+        .match-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .match-time {
+            font-size: 11px;
+            color: #e94560;
+            font-weight: 600;
+        }
+        .match-teams {
+            font-weight: 700;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .match-league {
+            font-size: 11px;
+            color: #999;
+        }
+        .standing-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        .standing-item span:first-child {
+            font-weight: 700;
+            color: #e94560;
+            width: 30px;
+        }
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .social-fb { background: #1877f2; }
+        .social-yt { background: #ff0000; }
+        .social-tt { background: #000000; }
+
+        .footer {
+            background: #1a1a2e;
+            color: #aaa;
+            margin-top: 50px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding: 50px 0;
+        }
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-about p {
+            margin-top: 15px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-links a:hover {
+            color: #e94560;
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .user-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-name {
+            color: #28a745;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .logout-btn-header {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
         .loading-spinner {
             text-align: center;
-            padding: 60px;
+            padding: 50px;
             color: #999;
         }
         .loading-spinner i {
-            font-size: 40px;
-            margin-bottom: 15px;
+            font-size: 35px;
+            margin-bottom: 10px;
         }
 
-        /* Responsive */
         @media (max-width: 992px) {
             .hero-grid {
                 grid-template-columns: 1fr;
@@ -388,31 +640,47 @@
             .main-layout {
                 grid-template-columns: 1fr;
             }
-            .news-grid {
+            .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 25px;
+                text-align: center;
+            }
+            .nav-menu {
+                display: none;
             }
         }
         @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
             .hero-main {
                 height: 350px;
             }
             .hero-title {
-                font-size: 20px;
+                font-size: 18px;
+            }
+            .hero-side-img {
+                width: 80px;
+                height: 70px;
+            }
+            .hero-side-content h4 {
+                font-size: 13px;
+            }
+            .breaking-label {
+                padding: 5px 15px;
+                font-size: 12px;
+            }
+            .breaking-item {
+                font-size: 12px;
+                padding: 0 20px;
             }
             .news-img {
-                height: 200px;
-            }
-            .section-header {
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
+                height: 180px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- TOP BAR -->
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
@@ -427,7 +695,6 @@
         </div>
     </div>
 
-    <!-- MAIN NAVIGATION -->
     <nav class="main-nav">
         <div class="container">
             <div class="logo">
@@ -454,17 +721,21 @@
         </div>
     </nav>
 
-    <!-- BREAKING NEWS -->
-    <div class="breaking-news">
+    <!-- BREAKING NEWS TICKER -->
+    <div class="breaking-wrapper">
         <div class="container">
-            <div class="breaking-label">TIN NÓNG</div>
-            <div class="breaking-ticker" id="breaking-ticker">
-                <div class="ticker-item">Đang tải...</div>
+            <div class="breaking-container">
+                <div class="breaking-label">
+                    <i class="fas fa-bolt"></i> TIN NÓNG
+                </div>
+                <div class="breaking-ticker">
+                    <div class="breaking-track" id="breakingTrack"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION SLIDER -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-grid">
@@ -480,10 +751,8 @@
         </div>
     </section>
 
-    <!-- MAIN CONTENT -->
     <div class="container">
         <div class="main-layout">
-            <!-- LEFT CONTENT -->
             <div class="main-content">
                 <div class="section-header">
                     <h2 class="section-title">TIN NỔI BẬT</h2>
@@ -506,61 +775,44 @@
                 </div>
             </div>
 
-            <!-- RIGHT SIDEBAR -->
             <div class="sidebar">
-                <!-- Search Widget -->
-                <div class="widget widget-search">
+                <div class="widget">
                     <h3 class="widget-title">TÌM KIẾM</h3>
                     <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Tìm kiếm tin tức...">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm...">
                         <button id="searchSubmit"><i class="fas fa-search"></i></button>
                     </div>
                 </div>
 
-                <!-- Hot News Widget -->
-                <div class="widget widget-hot">
+                <div class="widget">
                     <h3 class="widget-title">ĐỌC NHIỀU NHẤT</h3>
-                    <div class="hot-news-list" id="hot-news">
-                        <div class="loading">Đang tải...</div>
+                    <div id="hot-news">
+                        <div class="loading-spinner" style="padding:20px;"><i class="fas fa-spinner fa-spin"></i></div>
                     </div>
                 </div>
 
-                <!-- Match Schedule Widget -->
-                <div class="widget widget-matches">
+                <div class="widget">
                     <h3 class="widget-title">LỊCH THI ĐẤU</h3>
                     <div class="match-list">
                         <div class="match-item">
                             <div class="match-time">19:00 - 22/04</div>
-                            <div class="match-teams">
-                                <span>Việt Nam</span>
-                                <span>vs</span>
-                                <span>Thái Lan</span>
-                            </div>
+                            <div class="match-teams"><span>Việt Nam</span><span>vs</span><span>Thái Lan</span></div>
                             <div class="match-league">Giao hữu quốc tế</div>
                         </div>
                         <div class="match-item">
                             <div class="match-time">22:00 - 22/04</div>
-                            <div class="match-teams">
-                                <span>Real Madrid</span>
-                                <span>vs</span>
-                                <span>Barcelona</span>
-                            </div>
+                            <div class="match-teams"><span>Real Madrid</span><span>vs</span><span>Barcelona</span></div>
                             <div class="match-league">La Liga</div>
                         </div>
                         <div class="match-item">
                             <div class="match-time">02:00 - 23/04</div>
-                            <div class="match-teams">
-                                <span>Man City</span>
-                                <span>vs</span>
-                                <span>Liverpool</span>
-                            </div>
+                            <div class="match-teams"><span>Man City</span><span>vs</span><span>Liverpool</span></div>
                             <div class="match-league">Ngoại hạng Anh</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Standings Widget -->
-                <div class="widget widget-standings">
+                <div class="widget">
                     <h3 class="widget-title">BXH NGOẠI HẠNG ANH</h3>
                     <div class="standing-list">
                         <div class="standing-item"><span>1</span> Arsenal <span>45</span></div>
@@ -571,8 +823,7 @@
                     </div>
                 </div>
 
-                <!-- Social Widget -->
-                <div class="widget widget-social">
+                <div class="widget">
                     <h3 class="widget-title">THEO DÕI</h3>
                     <div class="social-links">
                         <a href="#" class="social-fb"><i class="fab fa-facebook-f"></i> Facebook</a>
@@ -584,48 +835,20 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <div class="footer-logo">
-                        <span>THỂ THAO 24/7</span>
-                    </div>
+                    <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
                     <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
                     <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com</p>
                     <p><i class="fas fa-phone"></i> 0347808685</p>
                 </div>
-                <div class="footer-links">
-                    <h4>VỀ CHÚNG TÔI</h4>
-                    <ul>
-                        <li><a href="#">Giới thiệu</a></li>
-                        <li><a href="#">Liên hệ</a></li>
-                        <li><a href="#">Quảng cáo</a></li>
-                        <li><a href="#">Tuyển dụng</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>CHUYÊN MỤC</h4>
-                    <ul>
-                        <li><a href="#">Bóng đá</a></li>
-                        <li><a href="#">Bóng rổ</a></li>
-                        <li><a href="#">Tennis</a></li>
-                        <li><a href="#">Video</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>CHÍNH SÁCH</h4>
-                    <ul>
-                        <li><a href="#">Điều khoản sử dụng</a></li>
-                        <li><a href="#">Chính sách bảo mật</a></li>
-                        <li><a href="#">Khiếu nại bản quyền</a></li>
-                    </ul>
-                </div>
+                <div class="footer-links"><h4>VỀ CHÚNG TÔI</h4><ul><li><a href="#">Giới thiệu</a></li><li><a href="#">Liên hệ</a></li><li><a href="#">Quảng cáo</a></li><li><a href="#">Tuyển dụng</a></li></ul></div>
+                <div class="footer-links"><h4>CHUYÊN MỤC</h4><ul><li><a href="#">Bóng đá</a></li><li><a href="#">Bóng rổ</a></li><li><a href="#">Tennis</a></li><li><a href="#">Video</a></li></ul></div>
+                <div class="footer-links"><h4>CHÍNH SÁCH</h4><ul><li><a href="#">Điều khoản sử dụng</a></li><li><a href="#">Chính sách bảo mật</a></li><li><a href="#">Khiếu nại bản quyền</a></li></ul></div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p>
-            </div>
+            <div class="footer-bottom"><p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p></div>
         </div>
     </footer>
 
@@ -651,6 +874,10 @@
         let allNews = [];
         let currentPage = 1;
         let currentCategory = 'all';
+        let sliderInterval;
+        let currentSlideIndex = 0;
+        let sliderNews = [];
+        let isLoading = false; // Thêm biến để tránh load nhiều lần
         const NEWS_PER_PAGE = 6;
 
         document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { 
@@ -669,55 +896,93 @@
             }
         }
 
-        async function loadBreakingNews() {
-            const ticker = document.getElementById('breaking-ticker');
+        // Breaking News Ticker
+        async function loadBreakingTicker() {
+            const track = document.getElementById('breakingTrack');
             const news = await loadAllNews();
-            const breakingNews = news.slice(0, 5);
+            const breakingNews = news.slice(0, 10);
             if (breakingNews.length > 0) {
-                ticker.innerHTML = breakingNews.map(n => `<div class="ticker-item">🔥 ${escapeHtml(n.title)}</div>`).join('');
+                const items = breakingNews.map(n => `<a href="news-detail.html?id=${n.id}" class="breaking-item">🔥 ${escapeHtml(n.title)}</a>`).join('');
+                track.innerHTML = items + items;
             } else {
-                ticker.innerHTML = '<div class="ticker-item">Chào mừng đến với Thể Thao 24/7</div>';
+                track.innerHTML = '<span class="breaking-item">🔥 Chào mừng đến với Thể Thao 24/7</span>';
             }
         }
 
-        async function loadHero() {
-            const heroMain = document.getElementById('hero-main');
-            const heroSide = document.getElementById('hero-side');
+        // Hero Slider
+        async function initHeroSlider() {
             const news = await loadAllNews();
+            sliderNews = news.slice(0, 5);
+            if (sliderNews.length === 0) return;
+            updateHeroDisplay(0);
+            startSliderAutoPlay();
+        }
+        
+        function updateHeroDisplay(index) {
+            const news = sliderNews[index];
+            if (!news) return;
             
-            if (news.length === 0) return;
-            
-            const mainNews = news[0];
+            const heroMain = document.getElementById('hero-main');
             heroMain.innerHTML = `
-                <a href="news-detail.html?id=${mainNews.id}" style="text-decoration:none; color:white; display:block; height:100%;">
-                    <img src="${mainNews.imageUrl || 'https://picsum.photos/800/450?random=1'}" alt="${escapeHtml(mainNews.title)}">
+                <a href="news-detail.html?id=${news.id}" style="text-decoration:none; color:white; display:block; height:100%;">
+                    <img src="${news.imageUrl || 'https://picsum.photos/800/450?random=' + index}" alt="${escapeHtml(news.title)}">
                     <div class="hero-overlay">
-                        <div class="hero-category">${getCategoryIcon(mainNews.category)} ${getCategoryName(mainNews.category)}</div>
-                        <h2 class="hero-title">${escapeHtml(mainNews.title)}</h2>
-                        <p class="hero-desc">${escapeHtml(mainNews.description?.substring(0, 120))}...</p>
+                        <div class="hero-category">${getCategoryIcon(news.category)} ${getCategoryName(news.category)}</div>
+                        <h2 class="hero-title">${escapeHtml(news.title)}</h2>
+                        <p class="hero-desc">${escapeHtml((news.description || '').substring(0, 100))}...</p>
                     </div>
                 </a>
             `;
             
-            const sideNews = news.slice(1, 4);
-            heroSide.innerHTML = sideNews.map(n => `
-                <a href="news-detail.html?id=${n.id}" style="text-decoration:none; color:inherit;">
-                    <div class="hero-side-item">
-                        <div class="hero-side-img">
-                            ${n.imageUrl ? `<img src="${n.imageUrl}" alt="${escapeHtml(n.title)}">` : `<i class="fas fa-newspaper"></i>`}
-                        </div>
-                        <div class="hero-side-content">
-                            <h4>${escapeHtml(n.title)}</h4>
-                            <small><i class="far fa-clock"></i> ${formatDate(n.createdAt)}</small>
-                        </div>
+            const heroSide = document.getElementById('hero-side');
+            const nextNews = [
+                sliderNews[(index + 1) % sliderNews.length],
+                sliderNews[(index + 2) % sliderNews.length],
+                sliderNews[(index + 3) % sliderNews.length]
+            ].filter(n => n);
+            
+            heroSide.innerHTML = nextNews.map(n => `
+                <a href="news-detail.html?id=${n.id}" class="hero-side-item">
+                    <div class="hero-side-img">
+                        ${n.imageUrl ? `<img src="${n.imageUrl}" alt="${escapeHtml(n.title)}">` : `<i class="fas fa-newspaper"></i>`}
+                    </div>
+                    <div class="hero-side-content">
+                        <h4>${escapeHtml(n.title)}</h4>
+                        <small><i class="far fa-clock"></i> ${formatDate(n.createdAt)}</small>
                     </div>
                 </a>
             `).join('');
+            
+            currentSlideIndex = index;
+        }
+        
+        function nextHeroSlide() {
+            let nextIndex = currentSlideIndex + 1;
+            if (nextIndex >= sliderNews.length) nextIndex = 0;
+            updateHeroDisplay(nextIndex);
+        }
+        
+        function startSliderAutoPlay() {
+            if (sliderInterval) clearInterval(sliderInterval);
+            sliderInterval = setInterval(() => nextHeroSlide(), 5000);
         }
 
-        async function displayNews() {
+        // ========== DISPLAY NEWS (THÊM DẦN, KHÔNG MẤT TIN CŨ) ==========
+        async function displayNews(append = false) {
             const container = document.getElementById('news-grid');
-            container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Đang tải...</div>';
+            
+            if (!append) {
+                // Lần đầu: xóa cũ, hiển thị loading
+                container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Đang tải...</div>';
+                currentPage = 1;
+            } else {
+                // Bấm xem thêm: hiển thị loading ở nút
+                const loadMoreBtn = document.getElementById('loadMoreBtn');
+                if (loadMoreBtn) {
+                    loadMoreBtn.disabled = true;
+                    loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tải...';
+                }
+            }
             
             await loadAllNews();
             
@@ -737,10 +1002,21 @@
             
             if (paginatedNews.length === 0) {
                 document.getElementById('loadMoreBtn').style.display = 'none';
+                if (append) {
+                    const loadMoreBtn = document.getElementById('loadMoreBtn');
+                    if (loadMoreBtn) {
+                        loadMoreBtn.innerHTML = '📭 Đã hết tin tức';
+                        setTimeout(() => {
+                            loadMoreBtn.innerHTML = 'XEM THÊM';
+                            loadMoreBtn.disabled = false;
+                        }, 2000);
+                    }
+                }
                 return;
             }
             
-            container.innerHTML = paginatedNews.map(news => `
+            // Tạo HTML cho các tin mới
+            const newHtml = paginatedNews.map(news => `
                 <div class="news-card">
                     <div class="news-img">
                         ${news.imageUrl ? `<img src="${news.imageUrl}" alt="${escapeHtml(news.title)}">` : `<div class="no-image"><i class="fas fa-newspaper"></i></div>`}
@@ -748,7 +1024,7 @@
                     </div>
                     <div class="news-content">
                         <h3 class="news-title"><a href="news-detail.html?id=${news.id}">${escapeHtml(news.title)}</a></h3>
-                        <p class="news-excerpt">${escapeHtml(news.description?.substring(0, 120))}...</p>
+                        <p class="news-excerpt">${escapeHtml((news.description || '').substring(0, 120))}...</p>
                         <div class="news-meta">
                             <span><i class="far fa-calendar-alt"></i> ${formatDate(news.createdAt)}</span>
                             <span><i class="far fa-eye"></i> ${formatNumber(news.views || 0)} lượt</span>
@@ -757,13 +1033,31 @@
                 </div>
             `).join('');
             
-            if (start + NEWS_PER_PAGE >= filteredNews.length) {
-                document.getElementById('loadMoreBtn').style.display = 'none';
+            if (append) {
+                // THÊM VÀO CUỐI - KHÔNG XÓA TIN CŨ
+                container.insertAdjacentHTML('beforeend', newHtml);
             } else {
-                document.getElementById('loadMoreBtn').style.display = 'block';
+                // THAY THẾ TOÀN BỘ
+                container.innerHTML = newHtml;
             }
+            
+            // Cập nhật nút xem thêm
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (loadMoreBtn) {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.innerHTML = 'XEM THÊM';
+                
+                if (start + NEWS_PER_PAGE >= filteredNews.length) {
+                    loadMoreBtn.style.display = 'none';
+                } else {
+                    loadMoreBtn.style.display = 'block';
+                }
+            }
+            
+            isLoading = false;
         }
 
+        // Hot News
         async function loadHotNews() {
             const container = document.getElementById('hot-news');
             const news = await loadAllNews();
@@ -780,12 +1074,10 @@
             const c = { 'bong-da': 'Bóng đá', 'bong-ro': 'Bóng rổ', 'tennis': 'Tennis', 'khac': 'Thể thao khác' };
             return c[cat] || 'Tin tức';
         }
-        
         function getCategoryIcon(cat) {
             const c = { 'bong-da': '⚽', 'bong-ro': '🏀', 'tennis': '🎾', 'khac': '🏅' };
             return c[cat] || '📰';
         }
-        
         function formatDate(dateString) {
             if (!dateString) return 'Mới đăng';
             const date = new Date(dateString);
@@ -795,31 +1087,32 @@
             if (diff < 1440) return `${Math.floor(diff / 60)} giờ trước`;
             return date.toLocaleDateString('vi-VN');
         }
-        
         function formatNumber(num) {
             if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
             if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
             return num.toString();
         }
-        
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
+        // Event listeners
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentCategory = btn.dataset.category;
                 currentPage = 1;
-                displayNews();
+                displayNews(false); // reset, không append
             });
         });
         
         document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+            if (isLoading) return;
+            isLoading = true;
             currentPage++;
-            displayNews();
+            displayNews(true); // append = true, thêm vào cuối
         });
         
         document.getElementById('searchSubmit')?.addEventListener('click', () => {
@@ -837,16 +1130,10 @@
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
             const navAdmin = document.getElementById('nav-admin');
-            
             if (navAuth) {
                 if (user) {
                     const isAdmin = ADMIN_EMAILS.includes(user.email);
-                    navAuth.innerHTML = `
-                        <div class="user-dropdown">
-                            <span class="user-name">${user.email.split('@')[0]} (${isAdmin ? 'Admin' : 'User'})</span>
-                            <button onclick="logout()" class="logout-btn-header">Đăng xuất</button>
-                        </div>
-                    `;
+                    navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]} (${isAdmin ? 'Admin' : 'User'})</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
                     if (navAdmin && isAdmin) navAdmin.style.display = 'block';
                 } else {
                     navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
@@ -855,14 +1142,12 @@
             }
         });
         
-        window.logout = async function() {
-            await signOut(auth);
-            window.location.href = 'index.html';
-        };
+        window.logout = async function() { await signOut(auth); window.location.href = 'index.html'; };
 
-        loadBreakingNews();
-        loadHero();
-        displayNews();
+        // Khởi tạo
+        loadBreakingTicker();
+        initHeroSlider();
+        displayNews(false);
         loadHotNews();
     </script>
 </body>

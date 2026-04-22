@@ -40,6 +40,11 @@ async function displayNewsDetail() {
         
         updateBreadcrumb(currentNews);
         
+        // XỬ LÝ NỘI DUNG - CHUYỂN XUỐNG DÒNG THÀNH <br>
+        let content = currentNews.content || currentNews.description || 'Nội dung đang được cập nhật...';
+        // Thay thế xuống dòng bằng thẻ <br>
+        content = content.replace(/\n/g, '<br>');
+        
         container.innerHTML = `
             <article class="detail-article">
                 <div class="detail-category">${getCategoryIcon(currentNews.category)} ${getCategoryName(currentNews.category)}</div>
@@ -65,8 +70,8 @@ async function displayNewsDetail() {
                 ` : ''}
                 
                 <div class="detail-content">
-                    <div class="detail-description">
-                        ${currentNews.content || currentNews.description || 'Nội dung đang được cập nhật...'}
+                    <div class="detail-description" style="line-height: 1.8; font-size: 16px; white-space: normal;">
+                        ${content}
                     </div>
                 </div>
                 

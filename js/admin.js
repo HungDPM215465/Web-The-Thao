@@ -436,23 +436,60 @@ window.switchChart = function(type) {
 
 // ========== QUẢN LÝ TIN TỨC ==========
 async function loadNewsList(container) {
+    loadCategoriesFromLocal();
+    
     const news = await getAllNews();
     
     let html = `
         <div class="admin-card">
             <div style="padding:16px 20px; border-bottom:1px solid #eef2f6; display:flex; justify-content:space-between; align-items:center; background:#fafbfc;">
-                <h3 style="margin:0;">Danh sách tin tức</h3>
-                <button onclick="window.loadPage('add')" style="background:#e94560; color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer;">+ Thêm mới</button>
+                <h3 style="margin:0;">📋 Danh sách tin tức</h3>
+                <button id="showAddFormBtn" style="background:#28a745; color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer;">+ Thêm mới</button>
             </div>
+            
+            <!-- FORM THÊM TIN TỨC - ẨN MẶC ĐỊNH -->
+            <div id="addFormContainer" style="display:none; padding:20px; border-bottom:1px solid #eef2f6; background:#f9fafb;">
+                <h4 style="margin:0 0 15px 0; color:#1a1a2e;">📝 Thêm tin tức mới</h4>
+                <form id="addNewsForm">
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:500;">Tiêu đề</label>
+                        <input type="text" id="addTitle" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;" placeholder="Nhập tiêu đề...">
+                    </div>
+                    <div style="margin-bottom:15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:500;">Nội dung</label>
+                        <textarea id="addDescription" rows="4" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;" placeholder="Nhập nội dung..."></textarea>
+                    </div>
+                    <div style="display:flex; gap:20px; margin-bottom:15px; flex-wrap:wrap;">
+                        <div style="flex:1;">
+                            <label style="display:block; margin-bottom:5px; font-weight:500;">Danh mục</label>
+                            <select id="addCategory" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;">
+                                ${categoriesData.map(cat => `<option value="${cat.id}">${cat.icon} ${cat.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label style="display:block; margin-bottom:5px; font-weight:500;">Ảnh đại diện</label>
+                            <input type="file" id="addImage" accept="image/*" style="width:100%; padding:5px;">
+                            <div id="addImagePreview" style="margin-top:8px;"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button type="submit" id="submitAddBtn" style="background:#e94560; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">➕ Thêm</button>
+                        <button type="button" id="cancelAddBtn" style="background:#6c757d; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">❌ Hủy</button>
+                    </div>
+                </form>
+                <div id="addMessage" class="message" style="margin-top:15px;"></div>
+            </div>
+            
+            <!-- BẢNG DANH SÁCH TIN TỨC -->
             <div style="overflow-x:auto;">`;
     
     if (news.length === 0) {
-        html += `<div style="text-align:center; padding:60px; color:#999;">Chưa có bài viết nào<br><button onclick="window.loadPage('add')" style="margin-top:15px; background:#e94560; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">Thêm bài viết đầu tiên</button></div>`;
+        html += `<div style="text-align:center; padding:60px; color:#999;">📭 Chưa có bài viết nào</div>`;
     } else {
         html += `
-            <table class="news-table" style="width:100%; border-collapse:collapse;">
+            <table style="width:100%; border-collapse:collapse;">
                 <thead>
-                    <tr style="background:#f8f9fa;">
+                    <tr style="background:#f8f9fa; border-bottom:1px solid #eef2f6;">
                         <th style="padding:12px; width:50px;">STT</th>
                         <th style="padding:12px; width:80px;">Ảnh</th>
                         <th style="padding:12px;">Tiêu đề</th>
@@ -465,65 +502,237 @@ async function loadNewsList(container) {
         `;
         for (let i = 0; i < news.length; i++) {
             const n = news[i];
+            // Tìm tên danh mục từ categoriesData
+            const catName = categoriesData.find(c => c.id === n.category)?.name || n.category;
+            const catIcon = categoriesData.find(c => c.id === n.category)?.icon || '📌';
+            
             html += `
                 <tr id="row-${n.id}" style="border-bottom:1px solid #eef2f6;">
                     <td style="padding:12px;">${i+1}</td>
-                    <td style="padding:12px;">${n.imageUrl ? `<img src="${n.imageUrl}" style="width:55px;height:45px;object-fit:cover;border-radius:6px;">` : '<div style="width:55px;height:45px;background:#f0f2f5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999;">No img</div>'}</td>
-                    <td style="padding:12px;"><strong>${escapeHtml(n.title)}</strong><br><small style="color:#888;">${escapeHtml(n.description?.substring(0,80)||'')}...</small></td>
-                    <td style="padding:12px;"><span style="padding:4px 10px;border-radius:20px;font-size:12px;background:#f0f2f5;">${getCategoryName(n.category)}</span></td>
+                    <td style="padding:12px;">${n.imageUrl ? `<img src="${n.imageUrl}" style="width:55px;height:45px;object-fit:cover;border-radius:6px;">` : '<div style="width:55px;height:45px;background:#f0f2f5;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999;">📷</div>'}</td>
+                    <td style="padding:12px;"><strong>${escapeHtml(n.title)}</strong><br><small style="color:#888;">${escapeHtml((n.description || '').substring(0,80))}...</small></td>
+                    <td style="padding:12px;"><span style="padding:4px 10px;border-radius:20px;font-size:12px;background:#f0f2f5;">${catIcon} ${catName}</span></td>
                     <td style="padding:12px;">${formatDate(n.createdAt)}</td>
                     <td style="padding:12px;">
-                        <button class="btn-sm btn-edit" onclick="window.showEditForm('${n.id}')" style="background:#ffc107;color:#333;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;margin-right:5px;">Sửa</button>
-                        <button class="btn-sm btn-delete" onclick="window.deleteNewsItem('${n.id}')" style="background:#dc3545;color:white;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;">Xóa</button>
+                        <button class="btn-edit-row" onclick="window.showEditForm('${n.id}')" style="background:#ffc107;color:#333;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;margin-right:5px;">✏️ Sửa</button>
+                        <button class="btn-delete-row" onclick="window.deleteNewsItem('${n.id}')" style="background:#dc3545;color:white;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;">🗑 Xóa</button>
                     </td>
                 </tr>
                 <tr id="edit-row-${n.id}" style="display:none; background:#f9f9f9;">
                     <td colspan="6" style="padding:20px;">
                         <div style="background:white; padding:20px; border-radius:8px; border:1px solid #ddd;">
-                            <h4 style="margin:0 0 15px 0;">✏️ Chỉnh sửa tin tức</h4>
-                            <div style="margin-bottom:15px;">
-                                <label>Tiêu đề</label>
-                                <input type="text" id="edit-title-${n.id}" value="${escapeHtml(n.title)}" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                                <h4 style="margin:0;">✏️ Chỉnh sửa tin tức</h4>
+                                <button onclick="window.hideEditForm('${n.id}')" style="background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
                             </div>
                             <div style="margin-bottom:15px;">
-                                <label>Danh mục</label>
-                                <select id="edit-cat-${n.id}" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">
-                                    <option value="bong-da" ${n.category==='bong-da'?'selected':''}>Bóng đá</option>
-                                    <option value="bong-ro" ${n.category==='bong-ro'?'selected':''}>Bóng rổ</option>
-                                    <option value="tennis" ${n.category==='tennis'?'selected':''}>Tennis</option>
-                                    <option value="khac" ${n.category==='khac'?'selected':''}>Thể thao khác</option>
+                                <label style="display:block; margin-bottom:5px; font-weight:500;">Tiêu đề</label>
+                                <input type="text" id="edit-title-${n.id}" value="${escapeHtml(n.title)}" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;">
+                            </div>
+                            <div style="margin-bottom:15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:500;">Danh mục</label>
+                                <select id="edit-cat-${n.id}" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;">
+                                    ${categoriesData.map(cat => `<option value="${cat.id}" ${n.category === cat.id ? 'selected' : ''}>${cat.icon} ${cat.name}</option>`).join('')}
                                 </select>
                             </div>
                             <div style="margin-bottom:15px;">
-                                <label>Nội dung</label>
-                                <textarea id="edit-desc-${n.id}" rows="5" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;">${escapeHtml(n.description)}</textarea>
+                                <label style="display:block; margin-bottom:5px; font-weight:500;">Nội dung</label>
+                                <textarea id="edit-desc-${n.id}" rows="5" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;">${escapeHtml(n.description)}</textarea>
                             </div>
                             <div style="margin-bottom:15px;">
-                                <label>Ảnh đại diện</label>
-                                <input type="file" id="edit-image-${n.id}" accept="image/*">
+                                <label style="display:block; margin-bottom:5px; font-weight:500;">Ảnh đại diện</label>
+                                <input type="file" id="edit-image-${n.id}" accept="image/*" style="width:100%; padding:5px;">
                                 ${n.imageUrl ? `
                                     <div style="margin-top:10px;">
                                         <img src="${n.imageUrl}" style="width:80px; height:60px; object-fit:cover; border-radius:4px;">
                                         <label style="margin-left:15px; cursor:pointer;">
-                                            <input type="checkbox" id="delete-image-${n.id}" style="margin-right:5px;"> 
-                                            <span style="color:#dc3545;">🗑 Xóa ảnh hiện tại</span>
+                                            <input type="checkbox" id="delete-image-${n.id}"> 🗑 Xóa ảnh hiện tại
                                         </label>
                                     </div>
                                 ` : ''}
                             </div>
-                            <div style="display:flex; gap:10px; justify-content:flex-end;">
-                                <button onclick="window.updateNewsItem('${n.id}')" style="background:#28a745; color:white; border:none; padding:8px 20px; border-radius:4px; cursor:pointer;">💾 Lưu</button>
-                                <button onclick="window.hideEditForm('${n.id}')" style="background:#6c757d; color:white; border:none; padding:8px 20px; border-radius:4px; cursor:pointer;">❌ Hủy</button>
+                            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px;">
+                                <button onclick="window.updateNewsItem('${n.id}')" style="background:#28a745; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">💾 Lưu</button>
+                                <button onclick="window.hideEditForm('${n.id}')" style="background:#6c757d; color:white; border:none; padding:8px 20px; border-radius:6px; cursor:pointer;">❌ Hủy</button>
                             </div>
                         </div>
-                    </td>
-                </tr>
+                     </td>
+                 </tr>
             `;
         }
-        html += `</tbody></tr>`;
+        html += `</tbody></table>`;
     }
-    html += `</div></div><div id="message" class="message"></div>`;
+    html += `</div></div><div id="globalMessage" class="message"></div>`;
+    
     container.innerHTML = html;
+    
+    // ========== XỬ LÝ HIỆN/ẨN FORM THÊM ==========
+    const showAddBtn = document.getElementById('showAddFormBtn');
+    const addContainer = document.getElementById('addFormContainer');
+    const cancelAddBtn = document.getElementById('cancelAddBtn');
+    
+    if (showAddBtn && addContainer) {
+        showAddBtn.onclick = () => {
+            if (addContainer.style.display === 'none') {
+                addContainer.style.display = 'block';
+                showAddBtn.textContent = '− Đóng';
+            } else {
+                addContainer.style.display = 'none';
+                showAddBtn.textContent = '+ Thêm mới';
+            }
+        };
+    }
+    
+    if (cancelAddBtn && addContainer) {
+        cancelAddBtn.onclick = () => {
+            addContainer.style.display = 'none';
+            showAddBtn.textContent = '+ Thêm mới';
+            document.getElementById('addNewsForm')?.reset();
+            document.getElementById('addImagePreview').innerHTML = '';
+        };
+    }
+    
+    // ========== PREVIEW ẢNH KHI THÊM ==========
+    const addImageInput = document.getElementById('addImage');
+    const addPreview = document.getElementById('addImagePreview');
+    if (addImageInput) {
+        addImageInput.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    addPreview.innerHTML = `<img src="${ev.target.result}" style="max-width:150px; border-radius:6px;">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                addPreview.innerHTML = '';
+            }
+        };
+    }
+    
+    // ========== XỬ LÝ THÊM TIN TỨC ==========
+    const addForm = document.getElementById('addNewsForm');
+    if (addForm) {
+        addForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('addTitle').value.trim();
+            const desc = document.getElementById('addDescription').value.trim();
+            const category = document.getElementById('addCategory').value;
+            const imgFile = document.getElementById('addImage').files[0];
+            const submitBtn = document.getElementById('submitAddBtn');
+            
+            if (!title || !desc) {
+                showAddMessage('Vui lòng nhập đầy đủ!', 'error');
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Đang xử lý...';
+            
+            try {
+                let imgUrl = '';
+                if (imgFile) {
+                    const uploadResult = await uploadImage(imgFile, 'news');
+                    if (uploadResult.success) {
+                        imgUrl = uploadResult.url;
+                    } else {
+                        showAddMessage('Lỗi upload ảnh!', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '➕ Thêm';
+                        return;
+                    }
+                }
+                
+                await addNews({
+                    title, description: desc, category: category, imageUrl: imgUrl,
+                    author: auth.currentUser?.email, views: 0, status: 'published',
+                    createdAt: new Date().toISOString()
+                });
+                
+                showAddMessage('✅ Thêm thành công!', 'success');
+                addForm.reset();
+                addPreview.innerHTML = '';
+                
+                addContainer.style.display = 'none';
+                showAddBtn.textContent = '+ Thêm mới';
+                setTimeout(() => loadNewsList(container), 1000);
+                
+            } catch (error) {
+                showAddMessage('Lỗi: ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '➕ Thêm';
+            }
+        };
+    }
+    
+    // ========== CÁC HÀM SỬA/XÓA ==========
+    window.showEditForm = function(id) {
+        document.getElementById(`row-${id}`).style.display = 'none';
+        document.getElementById(`edit-row-${id}`).style.display = 'table-row';
+    };
+    
+    window.hideEditForm = function(id) {
+        document.getElementById(`row-${id}`).style.display = 'table-row';
+        document.getElementById(`edit-row-${id}`).style.display = 'none';
+    };
+    
+    window.updateNewsItem = async function(id) {
+        const title = document.getElementById(`edit-title-${id}`).value;
+        const desc = document.getElementById(`edit-desc-${id}`).value;
+        const cat = document.getElementById(`edit-cat-${id}`).value;
+        const imgFile = document.getElementById(`edit-image-${id}`)?.files[0];
+        const delImg = document.getElementById(`delete-image-${id}`)?.checked || false;
+        
+        if (!title || !desc) {
+            showGlobalMessage('Vui lòng nhập đầy đủ!', 'error');
+            return;
+        }
+        
+        try {
+            let imgUrl = null;
+            if (delImg) imgUrl = '';
+            if (imgFile) {
+                const uploadResult = await uploadImage(imgFile, 'news');
+                if (uploadResult.success) imgUrl = uploadResult.url;
+                else { showGlobalMessage('Lỗi upload ảnh!', 'error'); return; }
+            }
+            const updateData = { title, description: desc, category: cat };
+            if (imgUrl !== null) updateData.imageUrl = imgUrl;
+            await updateNews(id, updateData);
+            showGlobalMessage('Cập nhật thành công!', 'success');
+            window.hideEditForm(id);
+            setTimeout(() => loadNewsList(container), 500);
+        } catch (error) {
+            showGlobalMessage('Lỗi: ' + error.message, 'error');
+        }
+    };
+    
+    window.deleteNewsItem = async function(id) {
+        if (confirm('Bạn có chắc muốn xóa tin tức này?')) {
+            await deleteNews(id);
+            showGlobalMessage('Đã xóa!', 'success');
+            setTimeout(() => loadNewsList(container), 500);
+        }
+    };
+}
+
+function showAddMessage(text, type) {
+    const msgDiv = document.getElementById('addMessage');
+    if (msgDiv) {
+        msgDiv.textContent = text;
+        msgDiv.className = `message show ${type}`;
+        setTimeout(() => msgDiv.classList.remove('show'), 3000);
+    }
+}
+
+function showGlobalMessage(text, type) {
+    const msgDiv = document.getElementById('globalMessage');
+    if (msgDiv) {
+        msgDiv.textContent = text;
+        msgDiv.className = `message show ${type}`;
+        setTimeout(() => msgDiv.classList.remove('show'), 3000);
+    }
 }
 
 // ========== QUẢN LÝ BÌNH LUẬN ==========
@@ -602,115 +811,6 @@ async function loadCommentsList(container) {
     
     html += `</tbody></table></div></div><div id="message" class="message"></div>`;
     container.innerHTML = html;
-}
-
-// ========== THÊM TIN TỨC ==========
-function loadAddForm(container) {
-    container.innerHTML = `
-        <div class="admin-card">
-            <h3>Thêm tin tức mới</h3>
-            <div style="padding:20px;">
-                <form id="addForm">
-                    <div class="form-group">
-                        <label>Tiêu đề</label>
-                        <input type="text" id="title" class="form-control" required placeholder="Nhập tiêu đề...">
-                    </div>
-                    <div class="form-group">
-                        <label>Nội dung</label>
-                        <textarea id="description" rows="6" class="form-control" required placeholder="Nhập nội dung..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Danh mục</label>
-                        <select id="category" class="form-control">
-                            <option value="bong-da">Bóng đá</option>
-                            <option value="bong-ro">Bóng rổ</option>
-                            <option value="tennis">Tennis</option>
-                            <option value="khac">Thể thao khác</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Ảnh đại diện</label>
-                        <input type="file" id="imageFile" accept="image/*">
-                        <div id="imagePreview" style="margin-top:10px;"></div>
-                        <small style="color:#666;">Chọn ảnh để upload lên Firebase Storage</small>
-                    </div>
-                    <button type="submit" class="btn-primary" id="submitBtn">Thêm tin tức</button>
-                </form>
-                <div id="formMessage" class="message"></div>
-            </div>
-        </div>
-    `;
-    
-    const imageInput = document.getElementById('imageFile');
-    const previewDiv = document.getElementById('imagePreview');
-    if (imageInput) {
-        imageInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) { 
-                const reader = new FileReader(); 
-                reader.onload = (ev) => { 
-                    previewDiv.innerHTML = `<img src="${ev.target.result}" style="max-width:150px; border-radius:6px;">`; 
-                }; 
-                reader.readAsDataURL(file); 
-            } else { 
-                previewDiv.innerHTML = ''; 
-            }
-        });
-    }
-    
-    const addForm = document.getElementById('addForm');
-    if (addForm) {
-        addForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const title = document.getElementById('title').value;
-            const description = document.getElementById('description').value;
-            const category = document.getElementById('category').value;
-            const imageFile = document.getElementById('imageFile').files[0];
-            const submitBtn = document.getElementById('submitBtn');
-            
-            if (!title || !description) {
-                showFormMessage('Vui lòng nhập đầy đủ thông tin!', 'error');
-                return;
-            }
-            
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Đang xử lý...';
-            
-            try {
-                let imageUrl = '';
-                if (imageFile) {
-                    const uploadResult = await uploadImage(imageFile, 'news');
-                    if (uploadResult.success) {
-                        imageUrl = uploadResult.url;
-                    } else {
-                        showFormMessage('Lỗi upload ảnh!', 'error');
-                        submitBtn.disabled = false;
-                        submitBtn.innerHTML = 'Thêm tin tức';
-                        return;
-                    }
-                }
-                await addNews({ 
-                    title, 
-                    description, 
-                    category, 
-                    imageUrl, 
-                    author: auth.currentUser?.email, 
-                    views: 0, 
-                    status: 'published',
-                    createdAt: new Date().toISOString()
-                });
-                showFormMessage('Thêm tin tức thành công!', 'success');
-                document.getElementById('addForm').reset();
-                if (previewDiv) previewDiv.innerHTML = '';
-                setTimeout(() => window.loadPage('news'), 1500);
-            } catch (error) {
-                showFormMessage('Lỗi: ' + error.message, 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Thêm tin tức';
-            }
-        });
-    }
 }
 
 // ========== QUẢN LÝ DANH MỤC ==========
