@@ -66,7 +66,7 @@ async function displayNewsDetail() {
                 
                 <div class="detail-content">
                     <div class="detail-description">
-                        ${escapeHtml(currentNews.description || 'Nội dung đang được cập nhật...')}
+                        ${currentNews.content || currentNews.description || 'Nội dung đang được cập nhật...'}
                     </div>
                 </div>
                 
@@ -112,14 +112,8 @@ async function loadComments() {
     try {
         commentsList.innerHTML = '<div class="comments-loading"><i class="fas fa-spinner fa-spin"></i> Đang tải bình luận...</div>';
         
-        // Dùng getAllComments đã import
         const allComments = await getAllComments();
-        console.log("Tất cả bình luận:", allComments);
-        console.log("ID bài viết hiện tại:", currentNews.id);
-        
-        // Lọc theo newsId
         const comments = allComments.filter(c => c.newsId === currentNews.id);
-        console.log("Bình luận của bài viết này:", comments);
         
         if (comments.length === 0) {
             commentsList.innerHTML = '<div class="no-comments">💬 Hãy là người đầu tiên bình luận!</div>';
@@ -152,9 +146,10 @@ async function loadComments() {
         
     } catch (error) {
         console.error('Lỗi tải bình luận:', error);
-        commentsList.innerHTML = '<div class="error-message">❌ Lỗi tải bình luận: ' + error.message + '</div>';
+        commentsList.innerHTML = '<div class="error-message">❌ Lỗi tải bình luận</div>';
     }
 }
+
 // ========== GỬI BÌNH LUẬN ==========
 async function submitComment(content, user) {
     if (!content.trim()) {
@@ -171,14 +166,12 @@ async function submitComment(content, user) {
             authorEmail: user.email,
             authorName: user.email.split('@')[0],
             createdAt: new Date().toISOString(),
-            status: 'approved'  // ĐỔI TỪ 'pending' THÀNH 'approved' ĐỂ HIỆN NGAY
+            status: 'approved'
         };
         
         await addComment(commentData);
         showToast('Bình luận đã được gửi thành công!', 'success');
         document.getElementById('commentInput').value = '';
-        
-        // Tải lại bình luận để hiển thị ngay
         await loadComments();
         return true;
     } catch (error) {
@@ -450,7 +443,6 @@ function updateAuthUI(user) {
         if (commentLoginRequired) commentLoginRequired.style.display = 'none';
         if (commentFormContainer) commentFormContainer.style.display = 'block';
         
-        // Gắn sự kiện gửi bình luận
         if (submitCommentBtn && !submitCommentBtn.hasListener) {
             submitCommentBtn.addEventListener('click', async () => {
                 const content = commentInput?.value;

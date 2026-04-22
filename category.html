@@ -8,28 +8,261 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
         .category-header {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            padding: 50px 0;
+            padding: 60px 0;
             margin-bottom: 40px;
             color: white;
             text-align: center;
         }
-        .category-header h1 { font-size: 40px; font-weight: 700; margin-bottom: 10px; }
-        .category-header p { font-size: 16px; opacity: 0.8; }
-        .category-breadcrumb { margin-bottom: 30px; font-size: 14px; color: #666; }
-        .category-breadcrumb a { color: #666; text-decoration: none; }
+        .category-header h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
+        .category-header p { font-size: 16px; opacity: 0.85; }
+        .category-breadcrumb { margin-bottom: 30px; font-size: 14px; color: #888; }
+        .category-breadcrumb a { color: #888; text-decoration: none; }
         .category-breadcrumb a:hover { color: #e94560; }
         .category-breadcrumb span { color: #e94560; }
-        .no-news { text-align: center; padding: 60px; background: white; border-radius: 12px; color: #999; }
-        .news-img { position: relative; height: 200px; overflow: hidden; }
-        .news-img img { width: 100%; height: 100%; object-fit: cover; }
-        .news-img .no-image { width: 100%; height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; }
-        .news-img .no-image i { font-size: 50px; color: white; opacity: 0.6; }
-        @media (max-width: 768px) { .category-header h1 { font-size: 28px; } }
+
+        /* Layout chính */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            margin: 30px 0 60px;
+        }
+
+        /* News Grid - 2 cột */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* Card tin tức */
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Ảnh - to hơn */
+        .news-img {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .news-card:hover .news-img img {
+            transform: scale(1.05);
+        }
+        .news-img .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .news-img .no-image i {
+            font-size: 70px;
+            color: white;
+            opacity: 0.6;
+        }
+
+        /* Category badge */
+        .news-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #e94560;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Nội dung */
+        .news-content {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .news-title a {
+            text-decoration: none;
+            color: #1a1a2e;
+            transition: color 0.2s;
+        }
+        .news-title a:hover {
+            color: #e94560;
+        }
+        .news-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .news-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #999;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .news-meta i {
+            margin-right: 6px;
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .widget-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border-left: 4px solid #e94560;
+            padding-left: 14px;
+        }
+        .hot-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hot-item:hover .hot-title {
+            color: #e94560;
+        }
+        .hot-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: #e94560;
+            min-width: 38px;
+        }
+        .hot-title {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.45;
+            color: #1a1a2e;
+        }
+
+        /* Search box */
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .search-box button {
+            background: #e94560;
+            border: none;
+            padding: 0 20px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Loading */
+        .loading-spinner {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+        .loading-spinner i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* No news */
+        .no-news {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 16px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .category-header h1 {
+                font-size: 32px;
+            }
+        }
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .news-img {
+                height: 220px;
+            }
+            .news-title {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Top Bar -->
     <div class="top-bar">
         <div class="container">
             <div class="top-bar-left">
@@ -37,13 +270,14 @@
                 <span>Tin thể thao cập nhật 24/7</span>
             </div>
             <div class="top-bar-right">
-                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-youtube"></i></a>
                 <a href="#"><i class="fab fa-tiktok"></i></a>
             </div>
         </div>
     </div>
 
+    <!-- Navigation -->
     <nav class="main-nav">
         <div class="container">
             <div class="logo">
@@ -68,6 +302,7 @@
         </div>
     </nav>
 
+    <!-- Category Header -->
     <div class="category-header">
         <div class="container">
             <h1 id="category-title">BÓNG ĐÁ</h1>
@@ -75,6 +310,7 @@
         </div>
     </div>
 
+    <!-- Main Content -->
     <div class="container">
         <div class="category-breadcrumb">
             <a href="index.html">Trang chủ</a> / <span id="breadcrumb-cat">Bóng đá</span>
@@ -83,27 +319,39 @@
         <div class="main-layout">
             <div class="main-content">
                 <div class="news-grid" id="category-news">
-                    <div class="loading-spinner">Đang tải tin tức...</div>
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Đang tải tin tức...</p>
+                    </div>
                 </div>
             </div>
 
             <div class="sidebar">
                 <div class="widget">
+                    <h3 class="widget-title">TÌM KIẾM</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="widget">
                     <h3 class="widget-title">ĐỌC NHIỀU NHẤT</h3>
-                    <div class="hot-news-list" id="hot-news">
-                        <div class="loading">Đang tải...</div>
+                    <div id="hot-news">
+                        <div class="loading-spinner" style="padding: 20px;"><i class="fas fa-spinner fa-spin"></i></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
                     <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
-                    <p>Trang tin thể thao hàng đầu Việt Nam.</p>
+                    <p>Trang tin thể thao hàng đầu Việt Nam. Cập nhật liên tục 24/7.</p>
                 </div>
                 <div class="footer-links"><h4>LIÊN KẾT</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="#">Liên hệ</a></li></ul></div>
             </div>
@@ -113,7 +361,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, query, orderBy, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
@@ -153,53 +401,40 @@
 
         async function loadCategoryNews() {
             const container = document.getElementById('category-news');
-            container.innerHTML = '<div class="loading-spinner">Đang tải...</div>';
+            container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Đang tải...</p></div>';
             
             try {
-                const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+                const q = query(collection(db, "news"), where("category", "==", category), orderBy("createdAt", "desc"));
                 const snapshot = await getDocs(q);
-                const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const articles = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 
-                console.log("📰 Tất cả tin tức:", allNews.length);
-                console.log("🎯 Danh mục đang chọn:", category);
-                
-                // KHÔNG lọc status - lấy tất cả tin theo category
-                const filteredNews = allNews.filter(news => news.category === category);
-                
-                console.log(`✅ Tin tức danh mục ${category}:`, filteredNews.length);
-                
-                if (filteredNews.length === 0) {
-                    container.innerHTML = `
-                        <div class="no-news">
-                            <p>Chưa có tin tức nào trong chuyên mục này.</p>
-                            <p style="margin-top: 10px; font-size: 14px;">Quay lại <a href="index.html">Trang chủ</a></p>
-                        </div>
-                    `;
+                if (articles.length === 0) {
+                    container.innerHTML = `<div class="no-news"><i class="fas fa-newspaper"></i><p>Chưa có tin tức nào</p><a href="index.html">Về trang chủ</a></div>`;
                     return;
                 }
                 
-                container.innerHTML = filteredNews.map(news => {
+                container.innerHTML = articles.map(article => {
                     let imageHtml = '';
-                    if (news.imageUrl && news.imageUrl !== '') {
-                        imageHtml = `<img src="${news.imageUrl}" alt="${escapeHtml(news.title)}">`;
+                    if (article.imageUrl && article.imageUrl !== '') {
+                        imageHtml = `<img src="${article.imageUrl}" alt="${escapeHtml(article.title)}">`;
                     } else {
-                        imageHtml = `<div class="no-image"><i class="fas fa-newspaper"></i></div>`;
+                        imageHtml = `<div class="no-image"><i class="fas fa-image"></i></div>`;
                     }
                     
                     return `
                         <div class="news-card">
                             <div class="news-img">
                                 ${imageHtml}
-                                <div class="news-category">${getCategoryName(news.category)}</div>
+                                <div class="news-category">${getCategoryIcon(article.category)} ${getCategoryName(article.category)}</div>
                             </div>
                             <div class="news-content">
                                 <h3 class="news-title">
-                                    <a href="news-detail.html?id=${news.id}">${escapeHtml(news.title)}</a>
+                                    <a href="news-detail.html?id=${article.id}">${escapeHtml(article.title)}</a>
                                 </h3>
-                                <p class="news-excerpt">${escapeHtml(news.description?.substring(0, 150) || '')}...</p>
+                                <p class="news-excerpt">${escapeHtml(article.description?.substring(0, 150) || '')}...</p>
                                 <div class="news-meta">
-                                    <span>📅 ${formatDate(news.createdAt)}</span>
-                                    <span>👁️ ${formatNumber(news.views || 0)} lượt</span>
+                                    <span><i class="far fa-calendar-alt"></i> ${formatDate(article.createdAt)}</span>
+                                    <span><i class="far fa-eye"></i> ${formatNumber(article.views || 0)} lượt</span>
                                 </div>
                             </div>
                         </div>
@@ -208,24 +443,24 @@
                 
             } catch (error) {
                 console.error("Lỗi:", error);
-                container.innerHTML = `<div class="no-news"><p>Lỗi: ${error.message}</p></div>`;
+                container.innerHTML = `<div class="no-news"><p>Lỗi tải dữ liệu</p></div>`;
             }
         }
 
         async function loadHotNews() {
             const container = document.getElementById('hot-news');
             try {
-                const snapshot = await getDocs(collection(db, "news"));
-                const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                const hotNews = [...allNews].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
-                container.innerHTML = hotNews.map((news, i) => `
-                    <div class="hot-item" onclick="window.location.href='news-detail.html?id=${news.id}'">
+                const q = query(collection(db, "news"), orderBy("views", "desc"));
+                const snapshot = await getDocs(q);
+                const articles = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).slice(0, 5);
+                container.innerHTML = articles.map((article, i) => `
+                    <div class="hot-item" onclick="location.href='news-detail.html?id=${article.id}'">
                         <div class="hot-number">${i+1}</div>
-                        <div class="hot-title">${escapeHtml(news.title)}</div>
+                        <div class="hot-title">${escapeHtml(article.title)}</div>
                     </div>
                 `).join('');
             } catch (error) {
-                container.innerHTML = '<div class="loading">Lỗi tải dữ liệu</div>';
+                container.innerHTML = '<div class="loading">Lỗi tải</div>';
             }
         }
 
@@ -234,9 +469,18 @@
             return c[cat] || cat;
         }
 
+        function getCategoryIcon(cat) {
+            const c = { 'bong-da': '⚽', 'bong-ro': '🏀', 'tennis': '🎾', 'khac': '🏅' };
+            return c[cat] || '📰';
+        }
+
         function formatDate(dateString) {
             if (!dateString) return 'Mới đăng';
             const date = new Date(dateString);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000 / 60);
+            if (diff < 60) return `${diff} phút trước`;
+            if (diff < 1440) return `${Math.floor(diff / 60)} giờ trước`;
             return date.toLocaleDateString('vi-VN');
         }
 
@@ -248,8 +492,13 @@
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m]));
+            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
+
+        document.getElementById('searchBtn')?.addEventListener('click', () => {
+            const keyword = document.getElementById('searchInput').value;
+            if (keyword) window.location.href = `search.html?q=${encodeURIComponent(keyword)}`;
+        });
 
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
