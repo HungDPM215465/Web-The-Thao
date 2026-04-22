@@ -9,7 +9,6 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Toàn bộ CSS giữ nguyên như file của bạn */
         * {
             margin: 0;
             padding: 0;
@@ -233,6 +232,8 @@
             transition: transform 0.3s;
             cursor: pointer;
             height: 100%;
+            text-decoration: none;
+            color: inherit;
         }
         .hero-side-item:hover {
             transform: translateX(5px);
@@ -406,6 +407,7 @@
         .section-tabs {
             display: flex;
             gap: 10px;
+            flex-wrap: wrap;
         }
         .tab-btn {
             background: none;
@@ -421,6 +423,9 @@
         .tab-btn.active {
             background: #e94560;
             color: white;
+        }
+        .tab-btn:hover:not(.active) {
+            background: #f0f0f0;
         }
 
         .load-more {
@@ -677,6 +682,13 @@
             .news-img {
                 height: 180px;
             }
+            .section-tabs {
+                gap: 8px;
+            }
+            .tab-btn {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -703,15 +715,8 @@
                     <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
                 </a>
             </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="active">TRANG CHỦ</a></li>
-                <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
-                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
-                <li><a href="category.html?cat=tennis">TENNIS</a></li>
-                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
-                <li><a href="video.html">VIDEO</a></li>
-                <li><a href="bxh.html">BXH</a></li>
-                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
+            <ul class="nav-menu" id="navMenu">
+                <!-- Menu sẽ được JavaScript render động hoàn toàn -->
             </ul>
             <div class="nav-right">
                 <div id="nav-auth">
@@ -721,7 +726,6 @@
         </div>
     </nav>
 
-    <!-- BREAKING NEWS TICKER -->
     <div class="breaking-wrapper">
         <div class="container">
             <div class="breaking-container">
@@ -735,7 +739,6 @@
         </div>
     </div>
 
-    <!-- HERO SECTION SLIDER -->
     <section class="hero-section">
         <div class="container">
             <div class="hero-grid">
@@ -756,11 +759,8 @@
             <div class="main-content">
                 <div class="section-header">
                     <h2 class="section-title">TIN NỔI BẬT</h2>
-                    <div class="section-tabs">
+                    <div class="section-tabs" id="dynamicTabs">
                         <button class="tab-btn active" data-category="all">Tất cả</button>
-                        <button class="tab-btn" data-category="bong-da">Bóng đá</button>
-                        <button class="tab-btn" data-category="bong-ro">Bóng rổ</button>
-                        <button class="tab-btn" data-category="tennis">Tennis</button>
                     </div>
                 </div>
 
@@ -877,12 +877,131 @@
         let sliderInterval;
         let currentSlideIndex = 0;
         let sliderNews = [];
-        let isLoading = false; // Thêm biến để tránh load nhiều lần
+        let isLoading = false;
         const NEWS_PER_PAGE = 6;
 
         document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { 
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
         });
+
+        // ========== LẤY DANH MỤC TỪ LOCALSTORAGE ==========
+        function getCategoriesFromLocal() {
+            const saved = localStorage.getItem('news_categories');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            const defaultCats = [
+                { id: 'bong-da', name: 'Bóng đá', icon: '⚽' },
+                { id: 'bong-ro', name: 'Bóng rổ', icon: '🏀' },
+                { id: 'tennis', name: 'Tennis', icon: '🎾' },
+                { id: 'khac', name: 'Thể thao khác', icon: '🏅' }
+            ];
+            localStorage.setItem('news_categories', JSON.stringify(defaultCats));
+            return defaultCats;
+        }
+
+        // Hàm kiểm tra user hiện tại có phải admin không
+        function isCurrentUserAdmin() {
+            const user = auth.currentUser;
+            return user && ADMIN_EMAILS.includes(user.email);
+        }
+
+        // Hàm render menu động (HOÀN CHỈNH - bao gồm QUẢN TRỊ nếu admin)
+        function renderNavMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (!navMenu) return;
+            
+            const categories = getCategoriesFromLocal();
+            const isAdmin = isCurrentUserAdmin();
+            
+            let menuHtml = '<li><a href="index.html">TRANG CHỦ</a></li>';
+            
+            // Thêm các danh mục từ localStorage
+            categories.forEach(cat => {
+                menuHtml += `<li><a href="category.html?cat=${cat.id}">${cat.name}</a></li>`;
+            });
+            
+            // Thêm VIDEO và BXH
+            menuHtml += `<li><a href="video.html">VIDEO</a></li>`;
+            menuHtml += `<li><a href="bxh.html">BXH</a></li>`;
+            
+            // CHỈ THÊM QUẢN TRỊ NẾU LÀ ADMIN
+            if (isAdmin) {
+                menuHtml += `<li><a href="admin.html">QUẢN TRỊ</a></li>`;
+            }
+            
+            navMenu.innerHTML = menuHtml;
+            
+            // Highlight active menu dựa trên URL hiện tại
+            const currentPath = window.location.pathname;
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentCat = urlParams.get('cat');
+            
+            const menuLinks = navMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                
+                if (currentPath.includes('index.html') && href === 'index.html') {
+                    link.classList.add('active');
+                } else if (currentCat && href === `category.html?cat=${currentCat}`) {
+                    link.classList.add('active');
+                } else if (!currentCat && !currentPath.includes('category.html') && !currentPath.includes('video.html') && !currentPath.includes('bxh.html') && href === 'index.html') {
+                    link.classList.add('active');
+                } else if (currentPath.includes('video.html') && href === 'video.html') {
+                    link.classList.add('active');
+                } else if (currentPath.includes('bxh.html') && href === 'bxh.html') {
+                    link.classList.add('active');
+                } else if (currentPath.includes('admin.html') && href === 'admin.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function getCategoryDisplay(catId) {
+            const categories = getCategoriesFromLocal();
+            const cat = categories.find(c => c.id === catId);
+            return cat ? `${cat.icon} ${cat.name}` : '📰 Tin tức';
+        }
+
+        function getCategoryIcon(catId) {
+            const categories = getCategoriesFromLocal();
+            const cat = categories.find(c => c.id === catId);
+            return cat ? cat.icon : '📰';
+        }
+
+        function getCategoryName(catId) {
+            const categories = getCategoriesFromLocal();
+            const cat = categories.find(c => c.id === catId);
+            return cat ? cat.name : 'Tin tức';
+        }
+
+        function loadDynamicTabs() {
+            const tabsContainer = document.getElementById('dynamicTabs');
+            if (!tabsContainer) return;
+            
+            const categories = getCategoriesFromLocal();
+            const existingTabs = Array.from(tabsContainer.querySelectorAll('.tab-btn:not([data-category="all"])'));
+            existingTabs.forEach(tab => tab.remove());
+            
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'tab-btn';
+                btn.setAttribute('data-category', cat.id);
+                btn.textContent = cat.name;
+                tabsContainer.appendChild(btn);
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    currentPage = 1;
+                    displayNews(false);
+                });
+            });
+        }
 
         async function loadAllNews() {
             try {
@@ -896,7 +1015,6 @@
             }
         }
 
-        // Breaking News Ticker
         async function loadBreakingTicker() {
             const track = document.getElementById('breakingTrack');
             const news = await loadAllNews();
@@ -909,7 +1027,6 @@
             }
         }
 
-        // Hero Slider
         async function initHeroSlider() {
             const news = await loadAllNews();
             sliderNews = news.slice(0, 5);
@@ -927,7 +1044,7 @@
                 <a href="news-detail.html?id=${news.id}" style="text-decoration:none; color:white; display:block; height:100%;">
                     <img src="${news.imageUrl || 'https://picsum.photos/800/450?random=' + index}" alt="${escapeHtml(news.title)}">
                     <div class="hero-overlay">
-                        <div class="hero-category">${getCategoryIcon(news.category)} ${getCategoryName(news.category)}</div>
+                        <div class="hero-category">${getCategoryDisplay(news.category)}</div>
                         <h2 class="hero-title">${escapeHtml(news.title)}</h2>
                         <p class="hero-desc">${escapeHtml((news.description || '').substring(0, 100))}...</p>
                     </div>
@@ -967,16 +1084,13 @@
             sliderInterval = setInterval(() => nextHeroSlide(), 5000);
         }
 
-        // ========== DISPLAY NEWS (THÊM DẦN, KHÔNG MẤT TIN CŨ) ==========
         async function displayNews(append = false) {
             const container = document.getElementById('news-grid');
             
             if (!append) {
-                // Lần đầu: xóa cũ, hiển thị loading
                 container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Đang tải...</div>';
                 currentPage = 1;
             } else {
-                // Bấm xem thêm: hiển thị loading ở nút
                 const loadMoreBtn = document.getElementById('loadMoreBtn');
                 if (loadMoreBtn) {
                     loadMoreBtn.disabled = true;
@@ -1015,12 +1129,11 @@
                 return;
             }
             
-            // Tạo HTML cho các tin mới
             const newHtml = paginatedNews.map(news => `
                 <div class="news-card">
                     <div class="news-img">
                         ${news.imageUrl ? `<img src="${news.imageUrl}" alt="${escapeHtml(news.title)}">` : `<div class="no-image"><i class="fas fa-newspaper"></i></div>`}
-                        <div class="news-category">${getCategoryIcon(news.category)} ${getCategoryName(news.category)}</div>
+                        <div class="news-category">${getCategoryDisplay(news.category)}</div>
                     </div>
                     <div class="news-content">
                         <h3 class="news-title"><a href="news-detail.html?id=${news.id}">${escapeHtml(news.title)}</a></h3>
@@ -1034,14 +1147,11 @@
             `).join('');
             
             if (append) {
-                // THÊM VÀO CUỐI - KHÔNG XÓA TIN CŨ
                 container.insertAdjacentHTML('beforeend', newHtml);
             } else {
-                // THAY THẾ TOÀN BỘ
                 container.innerHTML = newHtml;
             }
             
-            // Cập nhật nút xem thêm
             const loadMoreBtn = document.getElementById('loadMoreBtn');
             if (loadMoreBtn) {
                 loadMoreBtn.disabled = false;
@@ -1057,7 +1167,6 @@
             isLoading = false;
         }
 
-        // Hot News
         async function loadHotNews() {
             const container = document.getElementById('hot-news');
             const news = await loadAllNews();
@@ -1070,14 +1179,6 @@
             `).join('');
         }
 
-        function getCategoryName(cat) {
-            const c = { 'bong-da': 'Bóng đá', 'bong-ro': 'Bóng rổ', 'tennis': 'Tennis', 'khac': 'Thể thao khác' };
-            return c[cat] || 'Tin tức';
-        }
-        function getCategoryIcon(cat) {
-            const c = { 'bong-da': '⚽', 'bong-ro': '🏀', 'tennis': '🎾', 'khac': '🏅' };
-            return c[cat] || '📰';
-        }
         function formatDate(dateString) {
             if (!dateString) return 'Mới đăng';
             const date = new Date(dateString);
@@ -1087,32 +1188,23 @@
             if (diff < 1440) return `${Math.floor(diff / 60)} giờ trước`;
             return date.toLocaleDateString('vi-VN');
         }
+        
         function formatNumber(num) {
             if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
             if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
             return num.toString();
         }
+        
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
-        // Event listeners
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentCategory = btn.dataset.category;
-                currentPage = 1;
-                displayNews(false); // reset, không append
-            });
-        });
-        
         document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
             if (isLoading) return;
             isLoading = true;
             currentPage++;
-            displayNews(true); // append = true, thêm vào cuối
+            displayNews(true);
         });
         
         document.getElementById('searchSubmit')?.addEventListener('click', () => {
@@ -1127,24 +1219,40 @@
             }
         });
 
+        // Auth state listener
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
-            const navAdmin = document.getElementById('nav-admin');
+            
             if (navAuth) {
                 if (user) {
                     const isAdmin = ADMIN_EMAILS.includes(user.email);
                     navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]} (${isAdmin ? 'Admin' : 'User'})</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
-                    if (navAdmin && isAdmin) navAdmin.style.display = 'block';
                 } else {
                     navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
-                    if (navAdmin) navAdmin.style.display = 'none';
                 }
             }
+            
+            // Cập nhật menu mỗi khi trạng thái auth thay đổi
+            renderNavMenu();
         });
         
-        window.logout = async function() { await signOut(auth); window.location.href = 'index.html'; };
+        window.logout = async function() { 
+            await signOut(auth); 
+            window.location.href = 'index.html'; 
+        };
+
+        // Lắng nghe sự kiện storage để cập nhật menu khi thay đổi danh mục
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'news_categories') {
+                renderNavMenu();
+                loadDynamicTabs();
+                displayNews(false);
+            }
+        });
 
         // Khởi tạo
+        renderNavMenu();
+        loadDynamicTabs();
         loadBreakingTicker();
         initHeroSlider();
         displayNews(false);

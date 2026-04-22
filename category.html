@@ -25,6 +25,94 @@
             padding: 0 20px;
         }
 
+        .top-bar {
+            background: #1a1a2e;
+            color: #aaa;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-bar-left span {
+            margin-right: 20px;
+        }
+        .top-bar-left i {
+            margin-right: 5px;
+            color: #e94560;
+        }
+        .top-bar-right a {
+            color: #aaa;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .top-bar-right a:hover {
+            color: #e94560;
+        }
+
+        .main-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        .logo-highlight {
+            color: #e94560;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #e94560;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .login-btn {
+            background: #e94560;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .login-btn:hover {
+            background: #c73e54;
+        }
+
         .category-header {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             padding: 60px 0;
@@ -228,9 +316,30 @@
             grid-column: 1 / -1;
         }
 
+        .user-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-name {
+            color: #28a745;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .logout-btn-header {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
         @media (max-width: 992px) {
             .main-layout { grid-template-columns: 1fr; }
             .category-header h1 { font-size: 32px; }
+            .nav-menu { display: none; }
         }
         @media (max-width: 768px) {
             .news-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -262,15 +371,8 @@
                     <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
                 </a>
             </div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html">TRANG CHỦ</a></li>
-                <li><a href="category.html?cat=bong-da" class="active">BÓNG ĐÁ</a></li>
-                <li><a href="category.html?cat=bong-ro">BÓNG RỔ</a></li>
-                <li><a href="category.html?cat=tennis">TENNIS</a></li>
-                <li><a href="category.html?cat=khac">THỂ THAO KHÁC</a></li>
-                <li><a href="video.html">VIDEO</a></li>
-                <li><a href="bxh.html">BXH</a></li>
-                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
             </ul>
             <div class="nav-right">
                 <div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div>
@@ -280,8 +382,8 @@
 
     <div class="category-header">
         <div class="container">
-            <h1 id="category-title">BÓNG ĐÁ</h1>
-            <p id="category-desc">Cập nhật tin tức bóng đá mới nhất</p>
+            <h1 id="category-title">Đang tải...</h1>
+            <p id="category-desc"></p>
             <div class="category-stats">
                 <span class="stat-badge" id="article-count">📰 0 bài viết</span>
                 <span class="stat-badge" id="view-count">👁️ 0 lượt xem</span>
@@ -291,7 +393,7 @@
 
     <div class="container">
         <div class="category-breadcrumb">
-            <a href="index.html">Trang chủ</a> / <span id="breadcrumb-cat">Bóng đá</span>
+            <a href="index.html">Trang chủ</a> / <span id="breadcrumb-cat"></span>
         </div>
 
         <div class="main-layout">
@@ -355,45 +457,80 @@
         const auth = getAuth(app);
         const ADMIN_EMAILS = ["admin@thethao.com", "kietle123vn@gmail.com"];
 
+        // ========== LẤY DANH MỤC TỪ LOCALSTORAGE ==========
+        function getCategoriesFromLocal() {
+            const saved = localStorage.getItem('news_categories');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            const defaultCats = [
+                { id: 'bong-da', name: 'Bóng đá', icon: '⚽' },
+                { id: 'bong-ro', name: 'Bóng rổ', icon: '🏀' },
+                { id: 'tennis', name: 'Tennis', icon: '🎾' },
+                { id: 'khac', name: 'Thể thao khác', icon: '🏅' }
+            ];
+            localStorage.setItem('news_categories', JSON.stringify(defaultCats));
+            return defaultCats;
+        }
+
+        // Lấy thông tin danh mục hiện tại từ URL
         const urlParams = new URLSearchParams(window.location.search);
-        const category = urlParams.get('cat') || 'bong-da';
+        const categoryId = urlParams.get('cat') || 'bong-da';
         
-        const categoryMap = {
-            'bong-da': { name: 'BÓNG ĐÁ', desc: 'Tin tức bóng đá trong nước và quốc tế', icon: '⚽' },
-            'bong-ro': { name: 'BÓNG RỔ', desc: 'Tin tức NBA và bóng rổ thế giới', icon: '🏀' },
-            'tennis': { name: 'TENNIS', desc: 'Tin tức quần vợt và các giải Grand Slam', icon: '🎾' },
-            'khac': { name: 'THỂ THAO KHÁC', desc: 'Các môn thể thao khác', icon: '🏅' }
-        };
+        let currentCategory = null;
+        const categories = getCategoriesFromLocal();
+        currentCategory = categories.find(c => c.id === categoryId);
         
-        const currentCat = categoryMap[category] || categoryMap['bong-da'];
+        // Nếu không tìm thấy danh mục, chuyển về mặc định
+        if (!currentCategory) {
+            currentCategory = categories[0] || { id: 'bong-da', name: 'Bóng đá', icon: '⚽' };
+        }
         
-        document.getElementById('category-title').textContent = currentCat.name;
-        document.getElementById('category-desc').textContent = currentCat.desc;
-        document.getElementById('breadcrumb-cat').textContent = currentCat.name;
-        document.title = `${currentCat.name} - Thể Thao 24/7`;
+        // Cập nhật giao diện header
+        document.getElementById('category-title').textContent = `${currentCategory.icon} ${currentCategory.name}`;
+        document.getElementById('category-desc').textContent = `Cập nhật tin tức ${currentCategory.name} mới nhất`;
+        document.getElementById('breadcrumb-cat').textContent = currentCategory.name;
+        document.title = `${currentCategory.name} - Thể Thao 24/7`;
 
         document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { 
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
         });
 
-        // LẤY TẤT CẢ TIN TỨC VÀ LỌC THEO CATEGORY
+        // ========== RENDER MENU ĐỘNG ==========
+        function renderNavMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (!navMenu) return;
+            
+            const cats = getCategoriesFromLocal();
+            
+            let menuHtml = '<li><a href="index.html">TRANG CHỦ</a></li>';
+            
+            cats.forEach(cat => {
+                const isActive = cat.id === categoryId;
+                menuHtml += `<li><a href="category.html?cat=${cat.id}" ${isActive ? 'class="active"' : ''}>${cat.name}</a></li>`;
+            });
+            
+            menuHtml += `
+                <li><a href="video.html">VIDEO</a></li>
+                <li><a href="bxh.html">BXH</a></li>
+                <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
+            `;
+            
+            navMenu.innerHTML = menuHtml;
+        }
+
+        // ========== LẤY TIN TỨC THEO DANH MỤC ==========
         async function loadCategoryNews() {
             const container = document.getElementById('category-news');
             container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Đang tải...</p></div>';
             
             try {
-                // Lấy tất cả tin tức (không lọc status)
                 const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
                 const snapshot = await getDocs(q);
                 const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 
-                console.log("📰 Tất cả tin tức:", allNews.length);
-                console.log("🎯 Danh mục đang chọn:", category);
-                
-                // Lọc theo category
-                const filteredNews = allNews.filter(news => news.category === category);
-                
-                console.log(`✅ Tin tức danh mục ${category}:`, filteredNews.length);
+                // Lọc theo category ID
+                const filteredNews = allNews.filter(news => news.category === categoryId);
                 
                 // Cập nhật thống kê
                 document.getElementById('article-count').innerHTML = `📰 ${filteredNews.length} bài viết`;
@@ -406,7 +543,6 @@
                             <i class="fas fa-newspaper"></i>
                             <h3>Chưa có bài viết nào</h3>
                             <p>Hãy quay lại sau nhé!</p>
-                            <p style="font-size:12px; margin-top:10px;">Category: ${category}</p>
                         </div>
                     `;
                     return;
@@ -424,7 +560,7 @@
                         <div class="news-card">
                             <div class="news-img">
                                 ${imageHtml}
-                                <div class="news-category">${currentCat.icon} ${currentCat.name}</div>
+                                <div class="news-category">${currentCategory.icon} ${currentCategory.name}</div>
                             </div>
                             <div class="news-content">
                                 <h3 class="news-title">
@@ -441,18 +577,18 @@
                 }).join('');
                 
             } catch (error) {
-                console.error("Lỗi chi tiết:", error);
+                console.error("Lỗi:", error);
                 container.innerHTML = `
                     <div class="no-news">
                         <i class="fas fa-exclamation-triangle"></i>
                         <h3>Lỗi tải dữ liệu</h3>
                         <p>${error.message}</p>
-                        <p style="margin-top:10px;">Vui lòng thử lại sau</p>
                     </div>
                 `;
             }
         }
 
+        // ========== TIN ĐỌC NHIỀU ==========
         async function loadHotNews() {
             const container = document.getElementById('hot-news');
             try {
@@ -476,6 +612,7 @@
             }
         }
 
+        // ========== TÌM KIẾM ==========
         document.getElementById('searchBtn')?.addEventListener('click', () => {
             const keyword = document.getElementById('searchInput').value.trim();
             if (keyword) window.location.href = `search.html?q=${encodeURIComponent(keyword)}`;
@@ -488,6 +625,7 @@
             }
         });
 
+        // ========== UTILS ==========
         function formatDate(dateString) {
             if (!dateString) return 'Mới đăng';
             const date = new Date(dateString);
@@ -509,7 +647,7 @@
             return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
-        // Auth
+        // ========== AUTH ==========
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
             const navAdmin = document.getElementById('nav-admin');
@@ -518,43 +656,40 @@
                     const isAdmin = ADMIN_EMAILS.includes(user.email);
                     navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]}</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
                     if (navAdmin) navAdmin.style.display = isAdmin ? 'block' : 'none';
+                    // Cập nhật menu khi có user (hiện QUẢN TRỊ nếu admin)
+                    renderNavMenu();
                 } else {
                     navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
                     if (navAdmin) navAdmin.style.display = 'none';
+                    renderNavMenu();
                 }
             }
         });
         
         window.logout = async () => { await signOut(auth); window.location.href = 'index.html'; };
-        
+
+        // Lắng nghe thay đổi danh mục từ localStorage (khi thêm/xóa ở admin)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'news_categories') {
+                // Cập nhật lại danh mục hiện tại
+                const newCategories = getCategoriesFromLocal();
+                const newCurrent = newCategories.find(c => c.id === categoryId);
+                if (newCurrent) {
+                    currentCategory = newCurrent;
+                    document.getElementById('category-title').textContent = `${currentCategory.icon} ${currentCategory.name}`;
+                    document.getElementById('category-desc').textContent = `Cập nhật tin tức ${currentCategory.name} mới nhất`;
+                    document.getElementById('breadcrumb-cat').textContent = currentCategory.name;
+                    document.title = `${currentCategory.name} - Thể Thao 24/7`;
+                }
+                renderNavMenu();
+                loadCategoryNews(); // Tải lại tin tức (có thể có bài viết mới)
+            }
+        });
+
+        // Khởi tạo
+        renderNavMenu();
         loadCategoryNews();
         loadHotNews();
-
-            // Thêm vào cuối phần script
-        function setActiveMenu() {
-            const currentPath = window.location.pathname;
-            const currentCat = new URLSearchParams(window.location.search).get('cat');
-            
-            // Xóa tất cả active
-            document.querySelectorAll('.nav-menu li a').forEach(link => {
-                link.classList.remove('active');
-            });
-            
-            // Active theo category
-            if (currentPath.includes('category.html')) {
-                if (currentCat === 'bong-da') {
-                    document.querySelector('.nav-menu li a[href*="bong-da"]')?.classList.add('active');
-                } else if (currentCat === 'bong-ro') {
-                    document.querySelector('.nav-menu li a[href*="bong-ro"]')?.classList.add('active');
-                } else if (currentCat === 'tennis') {
-                    document.querySelector('.nav-menu li a[href*="tennis"]')?.classList.add('active');
-                } else if (currentCat === 'khac') {
-                    document.querySelector('.nav-menu li a[href*="khac"]')?.classList.add('active');
-                }
-            }
-        }
-
-        setActiveMenu();
     </script>
 </body>
 </html>
