@@ -530,10 +530,8 @@
                 const snapshot = await getDocs(q);
                 const allNews = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
                 
-                // Lọc theo category ID
                 const filteredNews = allNews.filter(news => news.category === categoryId);
                 
-                // Cập nhật thống kê
                 document.getElementById('article-count').innerHTML = `📰 ${filteredNews.length} bài viết`;
                 const totalViews = filteredNews.reduce((sum, n) => sum + (n.views || 0), 0);
                 document.getElementById('view-count').innerHTML = `👁️ ${formatNumber(totalViews)} lượt xem`;
@@ -657,7 +655,6 @@
                     const isAdmin = ADMIN_EMAILS.includes(user.email);
                     navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]}</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
                     if (navAdmin) navAdmin.style.display = isAdmin ? 'block' : 'none';
-                    // Cập nhật menu khi có user (hiện QUẢN TRỊ nếu admin)
                     renderNavMenu();
                 } else {
                     navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
@@ -668,11 +665,8 @@
         });
         
         window.logout = async () => { await signOut(auth); window.location.href = 'index.html'; };
-
-        // Lắng nghe thay đổi danh mục từ localStorage (khi thêm/xóa ở admin)
         window.addEventListener('storage', (e) => {
             if (e.key === 'news_categories') {
-                // Cập nhật lại danh mục hiện tại
                 const newCategories = getCategoriesFromLocal();
                 const newCurrent = newCategories.find(c => c.id === categoryId);
                 if (newCurrent) {
@@ -683,11 +677,10 @@
                     document.title = `${currentCategory.name} - Thể Thao 24/7`;
                 }
                 renderNavMenu();
-                loadCategoryNews(); // Tải lại tin tức (có thể có bài viết mới)
+                loadCategoryNews();
             }
         });
 
-        // Khởi tạo
         renderNavMenu();
         loadCategoryNews();
         loadHotNews();

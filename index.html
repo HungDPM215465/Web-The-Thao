@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thể Thao 24/7 - Trang tin thể thao số 1 Việt Nam</title>
+    <title>Thể Thao 24/7 - Trang tin thể thao Việt Nam</title>
     <meta name="description" content="Tin tức thể thao mới nhất: Bóng đá, Tennis, Bóng rổ, Video highlight, Lịch thi đấu, Bảng xếp hạng">
     <link rel="stylesheet" href="css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -845,8 +845,8 @@
                 <div class="footer-about">
                     <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
                     <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
-                    <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> 0347808685</p>
+                    <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com & bearkhang@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 0347808685 & 0326056051</p>
                 </div>
                 <div class="footer-links"><h4>VỀ CHÚNG TÔI</h4><ul><li><a href="#">Giới thiệu</a></li><li><a href="#">Liên hệ</a></li><li><a href="#">Quảng cáo</a></li><li><a href="#">Tuyển dụng</a></li></ul></div>
                 <div class="footer-links"><h4>CHUYÊN MỤC</h4><ul><li><a href="#">Bóng đá</a></li><li><a href="#">Bóng rổ</a></li><li><a href="#">Tennis</a></li><li><a href="#">Video</a></li></ul></div>
@@ -904,13 +904,10 @@
             return defaultCats;
         }
 
-        // Hàm kiểm tra user hiện tại có phải admin không
         function isCurrentUserAdmin() {
             const user = auth.currentUser;
             return user && ADMIN_EMAILS.includes(user.email);
         }
-
-        // Hàm render menu động (HOÀN CHỈNH - bao gồm QUẢN TRỊ nếu admin)
         function renderNavMenu() {
             const navMenu = document.getElementById('navMenu');
             if (!navMenu) return;
@@ -919,24 +916,20 @@
             const isAdmin = isCurrentUserAdmin();
             
             let menuHtml = '<li><a href="index.html">TRANG CHỦ</a></li>';
-            
-            // Thêm các danh mục từ localStorage
+
             categories.forEach(cat => {
                 menuHtml += `<li><a href="category.html?cat=${cat.id}">${cat.name}</a></li>`;
             });
-            
-            // Thêm VIDEO và BXH
+
             menuHtml += `<li><a href="video.html">VIDEO</a></li>`;
             menuHtml += `<li><a href="bxh.html">BXH</a></li>`;
-            
-            // CHỈ THÊM QUẢN TRỊ NẾU LÀ ADMIN
+
             if (isAdmin) {
                 menuHtml += `<li><a href="admin.html">QUẢN TRỊ</a></li>`;
             }
             
             navMenu.innerHTML = menuHtml;
             
-            // Highlight active menu dựa trên URL hiện tại
             const currentPath = window.location.pathname;
             const urlParams = new URLSearchParams(window.location.search);
             const currentCat = urlParams.get('cat');
@@ -1223,7 +1216,6 @@
             }
         });
 
-        // Auth state listener
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
             
@@ -1236,7 +1228,6 @@
                 }
             }
             
-            // Cập nhật menu mỗi khi trạng thái auth thay đổi
             renderNavMenu();
         });
         
@@ -1245,7 +1236,6 @@
             window.location.href = 'index.html'; 
         };
 
-        // Lắng nghe sự kiện storage để cập nhật menu khi thay đổi danh mục
         window.addEventListener('storage', (e) => {
             if (e.key === 'news_categories') {
                 renderNavMenu();
@@ -1254,7 +1244,6 @@
             }
         });
 
-        // Khởi tạo
         renderNavMenu();
         loadDynamicTabs();
         loadBreakingTicker();
