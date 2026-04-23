@@ -694,6 +694,52 @@
                 font-size: 12px;
             }
         }
+        .footer-map h4 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 16px;
+        }
+        .footer-map h4 i {
+            color: #e94560;
+            margin-right: 8px;
+        }
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            margin-bottom: 10px;
+        }
+        .map-address {
+            margin-top: 10px;
+        }
+        .map-address p {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .map-address i {
+            width: 20px;
+            color: #e94560;
+            margin-right: 5px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .map-address {
+                text-align: left;
+            }
+        }
     </style>
 </head>
 <body>
@@ -839,20 +885,65 @@
         </div>
     </div>
 
+        <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚽</span>
+                        <span>THỂ THAO 24/7</span>
+                    </div>
                     <p>Trang tin thể thao điện tử hàng đầu Việt Nam. Cập nhật tin tức nhanh chóng, chính xác 24/7.</p>
-                    <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com & bearkhang@gmail.com</p>
-                    <p><i class="fas fa-phone"></i> 0347808685 & 0326056051</p>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-envelope"></i> hungle456vn@gmail.com</p>
+                        <p><i class="fas fa-envelope"></i> bearkhang@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> 0347808685</p>
+                        <p><i class="fas fa-phone"></i> 0326056051</p>
+                    </div>
                 </div>
-                <div class="footer-links"><h4>VỀ CHÚNG TÔI</h4><ul><li><a href="#">Giới thiệu</a></li><li><a href="#">Liên hệ</a></li><li><a href="#">Quảng cáo</a></li><li><a href="#">Tuyển dụng</a></li></ul></div>
-                <div class="footer-links"><h4>CHUYÊN MỤC</h4><ul><li><a href="#">Bóng đá</a></li><li><a href="#">Bóng rổ</a></li><li><a href="#">Tennis</a></li><li><a href="#">Video</a></li></ul></div>
-                <div class="footer-links"><h4>CHÍNH SÁCH</h4><ul><li><a href="#">Điều khoản sử dụng</a></li><li><a href="#">Chính sách bảo mật</a></li><li><a href="#">Khiếu nại bản quyền</a></li></ul></div>
+                <div class="footer-links">
+                    <h4>VỀ CHÚNG TÔI</h4>
+                    <ul>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                        <li><a href="#">Quảng cáo</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CHUYÊN MỤC</h4>
+                    <ul>
+                        <li><a href="category.html?cat=bong-da">Bóng đá</a></li>
+                        <li><a href="category.html?cat=bong-ro">Bóng rổ</a></li>
+                        <li><a href="category.html?cat=tennis">Tennis</a></li>
+                        <li><a href="video.html">Video</a></li>
+                    </ul>
+                </div>
+                <div class="footer-map">
+                    <h4><i class="fas fa-map-marker-alt"></i> VỊ TRÍ CỦA CHÚNG TÔI</h4>
+                    <div class="map-container" style="width:100%; height:180px; border-radius:12px; overflow:hidden;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.123456789012!2d105.422789!3d10.380123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109921b8c0c6c6d%3A0x0!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBBbiBGaWFuZw!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s" 
+                            width="100%" 
+                            height="180" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="map-address">
+                        <p><i class="fas fa-location-dot"></i> Trường Đại học An Giang</p>
+                        <p><i class="fas fa-map-pin"></i> 18 Ung Văn Khiêm, Phường Đông Xuyên, Long Xuyên, An Giang, Việt Nam</p>
+                        <p><i class="fas fa-clock"></i> Làm việc: 24/7</p>
+                    </div>
+                </div>
             </div>
-            <div class="footer-bottom"><p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p></div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Thể Thao 24/7. Tất cả các quyền được bảo lưu.</p>
+            </div>
         </div>
     </footer>
 
