@@ -1299,8 +1299,6 @@ function showFormMessage(text, type) {
 }
 
 // ========== QUẢN LÝ VIDEO ==========
-
-// Lấy tất cả video
 async function getAllVideos() {
     try {
         const snapshot = await getDocs(collection(db, "videos"));
@@ -1311,7 +1309,6 @@ async function getAllVideos() {
     }
 }
 
-// Thêm video
 async function addVideo(videoData) {
     try {
         return await addDoc(collection(db, "videos"), {
@@ -1324,7 +1321,6 @@ async function addVideo(videoData) {
     }
 }
 
-// Cập nhật video
 async function updateVideo(videoId, videoData) {
     try {
         const videoRef = doc(db, "videos", videoId);
@@ -1338,7 +1334,6 @@ async function updateVideo(videoId, videoData) {
     }
 }
 
-// Xóa video
 async function deleteVideo(videoId) {
     try {
         return await deleteDoc(doc(db, "videos", videoId));
