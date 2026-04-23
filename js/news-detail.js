@@ -1,12 +1,83 @@
-import { getAllNews, auth, onAuthStateChanged, signOut, getAllComments, addComment } from './firebase-config.js';
+import { getAllNews, auth, onAuthStateChanged, signOut, getAllComments, addComment, db } from './firebase-config.js';
+import { doc, updateDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 let allNews = [];
 let currentNews = null;
+let viewsUpdated = false; // Tránh tăng lượt xem nhiều lần
 
 // ========== LẤY ID TỪ URL ==========
 function getNewsId() {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get('id');
+}
+
+// ========== TẠO/HOẶC LẤY SESSION ID ==========
+function getSessionId() {
+    let sessionId = localStorage.getItem('viewer_session_id');
+    if (!sessionId) {
+        sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('viewer_session_id', sessionId);
+    }
+    return sessionId;
+}
+
+// ========== TĂNG LƯỢT XEM (RAW + UNIQUE) ==========
+async function incrementViews(newsId) {
+    try {
+        const newsRef = doc(db, "news", newsId);
+        const newsDoc = await getDoc(newsRef);
+        
+        if (!newsDoc.exists()) {
+            console.error("Không tìm thấy bài viết");
+            return { success: false };
+        }
+        
+        const sessionId = getSessionId();
+        const currentData = newsDoc.data();
+        const currentRawViews = currentData.rawViews || currentData.views || 0;
+        const currentUniqueViews = currentData.uniqueViews || 0;
+        
+        // Kiểm tra xem session đã xem bài này chưa
+        const viewerRef = doc(db, "news", newsId, "viewers", sessionId);
+        const viewerDoc = await getDoc(viewerRef);
+        
+        let isUnique = false;
+        if (!viewerDoc.exists()) {
+            await setDoc(viewerRef, {
+                sessionId: sessionId,
+                firstSeen: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            });
+            isUnique = true;
+        }
+        
+        // Cập nhật lượt xem
+        const updateData = {
+            rawViews: currentRawViews + 1,
+            lastViewedAt: new Date().toISOString()
+        };
+        
+        if (isUnique) {
+            updateData.uniqueViews = currentUniqueViews + 1;
+        }
+        
+        // Giữ nguyên trường views cũ cho tương thích
+        updateData.views = currentRawViews + 1;
+        
+        await updateDoc(newsRef, updateData);
+        
+        console.log(`✅ Bài ${newsId}: Raw=${currentRawViews + 1}, Unique=${isUnique ? currentUniqueViews + 1 : currentUniqueViews}`);
+        
+        return { 
+            success: true, 
+            rawViews: currentRawViews + 1,
+            uniqueViews: isUnique ? currentUniqueViews + 1 : currentUniqueViews,
+            isUnique: isUnique
+        };
+    } catch (error) {
+        console.error("Lỗi tăng lượt xem:", error);
+        return { success: false, error: error.message };
+    }
 }
 
 // ========== HIỂN THỊ NGÀY HIỆN TẠI ==========
@@ -38,12 +109,28 @@ async function displayNewsDetail() {
             return;
         }
         
+        // 📊 TĂNG LƯỢT XEM (CHỈ 1 LẦN DUY NHẤT)
+        if (!viewsUpdated) {
+            viewsUpdated = true;
+            await incrementViews(newsId);
+            // Cập nhật lại currentNews sau khi tăng views
+            const updatedNews = allNews.find(n => n.id === newsId);
+            if (updatedNews) {
+                currentNews.views = updatedNews.views;
+                currentNews.rawViews = updatedNews.rawViews;
+                currentNews.uniqueViews = updatedNews.uniqueViews;
+            }
+        }
+        
         updateBreadcrumb(currentNews);
         
         // XỬ LÝ NỘI DUNG - CHUYỂN XUỐNG DÒNG THÀNH <br>
         let content = currentNews.content || currentNews.description || 'Nội dung đang được cập nhật...';
-        // Thay thế xuống dòng bằng thẻ <br>
         content = content.replace(/\n/g, '<br>');
+        
+        // Format số lượt xem
+        const displayViews = formatNumber(currentNews.views || currentNews.rawViews || 0);
+        const uniqueViews = formatNumber(currentNews.uniqueViews || 0);
         
         container.innerHTML = `
             <article class="detail-article">
@@ -54,7 +141,8 @@ async function displayNewsDetail() {
                     <div class="detail-meta-left">
                         <span class="detail-author"><i class="fas fa-user-circle"></i> ${escapeHtml(currentNews.author || 'Admin')}</span>
                         <span><i class="far fa-calendar-alt"></i> ${formatFullDate(currentNews.createdAt)}</span>
-                        <span><i class="far fa-eye"></i> ${formatNumber(currentNews.views || 0)} lượt xem</span>
+                        <span><i class="far fa-eye"></i> ${displayViews} lượt xem</span>
+                        ${currentNews.uniqueViews ? `<span class="unique-badge" style="background:#e8f4f8; padding:2px 8px; border-radius:20px; font-size:11px;"><i class="fas fa-user-check"></i> ${uniqueViews} người xem</span>` : ''}
                     </div>
                     <div class="detail-meta-right">
                         <span><i class="far fa-clock"></i> ${formatReadTime(currentNews.description)} phút đọc</span>
@@ -250,7 +338,7 @@ async function displayHotNewsSidebar() {
     if (!container) return;
     
     const hotNews = [...allNews]
-        .sort((a, b) => (b.views || 0) - (a.views || 0))
+        .sort((a, b) => (b.views || b.rawViews || 0) - (a.views || a.rawViews || 0))
         .slice(0, 5);
     
     if (hotNews.length === 0) {
@@ -264,7 +352,7 @@ async function displayHotNewsSidebar() {
             <div class="hot-info">
                 <div class="hot-title">${escapeHtml(news.title)}</div>
                 <div class="hot-meta">
-                    <span><i class="far fa-eye"></i> ${formatNumber(news.views || 0)} lượt</span>
+                    <span><i class="far fa-eye"></i> ${formatNumber(news.views || news.rawViews || 0)} lượt</span>
                     <span><i class="far fa-calendar-alt"></i> ${formatDate(news.createdAt)}</span>
                 </div>
             </div>

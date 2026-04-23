@@ -8,6 +8,106 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .top-bar {
+            background: #1a1a2e;
+            color: #aaa;
+            font-size: 12px;
+            padding: 8px 0;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .top-bar-left span {
+            margin-right: 20px;
+        }
+        .top-bar-left i {
+            margin-right: 5px;
+            color: #e94560;
+        }
+        .top-bar-right a {
+            color: #aaa;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+        .top-bar-right a:hover {
+            color: #e94560;
+        }
+        .main-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        .logo-highlight {
+            color: #e94560;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #e94560;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .login-btn {
+            background: #e94560;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .login-btn:hover {
+            background: #c73e54;
+        }
         .page-header {
             background: linear-gradient(135deg, #1a1a2e, #16213e);
             color: white;
@@ -88,6 +188,75 @@
             color: #ccc;
             margin-bottom: 15px;
         }
+        .user-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-name {
+            color: #28a745;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .logout-btn-header {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .footer {
+            background: #1a1a2e;
+            color: #aaa;
+            margin-top: 50px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding: 50px 0;
+        }
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-about p {
+            margin-top: 15px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .footer-links a:hover {
+            color: #e94560;
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+        @media (max-width: 992px) {
+            .nav-menu { display: none; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
         @media (max-width: 768px) {
             .standing-table th, .standing-table td { padding: 10px 8px; font-size: 12px; }
             .league-title { font-size: 18px; }
@@ -97,14 +266,26 @@
 <body>
     <div class="top-bar">
         <div class="container">
-            <div class="top-bar-left"><span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span><span>Tin thể thao cập nhật 24/7</span></div>
-            <div class="top-bar-right"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div>
+            <div class="top-bar-left">
+                <span><i class="far fa-calendar-alt"></i> <span id="current-date"></span></span>
+                <span>Tin thể thao cập nhật 24/7</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
         </div>
     </div>
 
     <nav class="main-nav">
         <div class="container">
-            <div class="logo"><a href="index.html"><span class="logo-icon">⚽</span><span>THỂ THAO <span class="logo-highlight">24/7</span></span></a></div>
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon">⚽</span>
+                    <span>THỂ THAO <span class="logo-highlight">24/7</span></span>
+                </a>
+            </div>
             <ul class="nav-menu">
                 <li><a href="index.html">TRANG CHỦ</a></li>
                 <li><a href="category.html?cat=bong-da">BÓNG ĐÁ</a></li>
@@ -115,7 +296,9 @@
                 <li><a href="bxh.html" class="active">BXH</a></li>
                 <li id="nav-admin" style="display:none;"><a href="admin.html">QUẢN TRỊ</a></li>
             </ul>
-            <div class="nav-right"><div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div></div>
+            <div class="nav-right">
+                <div id="nav-auth"><a href="login.html" class="login-btn">ĐĂNG NHẬP</a></div>
+            </div>
         </div>
     </nav>
 
@@ -136,7 +319,10 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-about"><div class="footer-logo"><span>THỂ THAO 24/7</span></div><p>Trang tin thể thao điện tử hàng đầu Việt Nam.</p></div>
+                <div class="footer-about">
+                    <div class="footer-logo"><span>THỂ THAO 24/7</span></div>
+                    <p>Trang tin thể thao điện tử hàng đầu Việt Nam.</p>
+                </div>
                 <div class="footer-links"><h4>LIÊN KẾT</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="#">Liên hệ</a></li></ul></div>
             </div>
             <div class="footer-bottom"><p>© 2024 Thể Thao 24/7</p></div>
@@ -145,9 +331,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDffskJlBaHD7ExltMtzGaz_seUB6B5Fok",
@@ -155,8 +340,7 @@
             projectId: "web-the-thao-deploy",
             storageBucket: "web-the-thao-deploy.firebasestorage.app",
             messagingSenderId: "630609952922",
-            appId: "1:630609952922:web:dc296d574f7ac2a4be9f23",
-            measurementId: "G-333RP7QBS0"
+            appId: "1:630609952922:web:dc296d574f7ac2a4be9f23"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -164,78 +348,36 @@
         const auth = getAuth(app);
         const ADMIN_EMAILS = ["admin@thethao.com", "kietle123vn@gmail.com"];
 
-        // Danh sách giải đấu mặc định
-        const defaultLeagues = [
-            { id: 'premier-league', name: '⚽ Ngoại hạng Anh', icon: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', season: '2024/25' },
-            { id: 'la-liga', name: '🇪🇸 La Liga', icon: '🇪🇸', season: '2024/25' },
-            { id: 'serie-a', name: '🇮🇹 Serie A', icon: '🇮🇹', season: '2024/25' },
-            { id: 'bundesliga', name: '🇩🇪 Bundesliga', icon: '🇩🇪', season: '2024/25' },
-            { id: 'ligue-1', name: '🇫🇷 Ligue 1', icon: '🇫🇷', season: '2024/25' },
-            { id: 'v-league', name: '🇻🇳 V-League', icon: '🇻🇳', season: '2024/25' },
-            { id: 'nba', name: '🏀 NBA', icon: '🇺🇸', season: '2024/25' }
-        ];
-
-        // Dữ liệu mặc định cho từng giải
-        const defaultRankings = {
-            'premier-league': {
-                teams: [
-                    { rank: 1, name: 'Arsenal', played: 38, won: 28, drawn: 5, lost: 5, gd: 62, points: 89 },
-                    { rank: 2, name: 'Manchester City', played: 38, won: 27, drawn: 4, lost: 7, gd: 54, points: 85 },
-                    { rank: 3, name: 'Liverpool', played: 38, won: 24, drawn: 10, lost: 4, gd: 45, points: 82 },
-                    { rank: 4, name: 'Aston Villa', played: 38, won: 20, drawn: 8, lost: 10, gd: 15, points: 68 },
-                    { rank: 5, name: 'Tottenham', played: 38, won: 19, drawn: 6, lost: 13, gd: 13, points: 63 },
-                    { rank: 6, name: 'Chelsea', played: 38, won: 18, drawn: 9, lost: 11, gd: 14, points: 63 },
-                    { rank: 7, name: 'Newcastle', played: 38, won: 18, drawn: 6, lost: 14, gd: 23, points: 60 },
-                    { rank: 8, name: 'Man United', played: 38, won: 18, drawn: 6, lost: 14, gd: -1, points: 60 }
-                ]
-            },
-            'la-liga': {
-                teams: [
-                    { rank: 1, name: 'Real Madrid', played: 38, won: 29, drawn: 8, lost: 1, gd: 61, points: 95 },
-                    { rank: 2, name: 'Barcelona', played: 38, won: 26, drawn: 7, lost: 5, gd: 35, points: 85 },
-                    { rank: 3, name: 'Girona', played: 38, won: 25, drawn: 6, lost: 7, gd: 39, points: 81 },
-                    { rank: 4, name: 'Atlético Madrid', played: 38, won: 24, drawn: 4, lost: 10, gd: 27, points: 76 }
-                ]
-            },
-            'serie-a': {
-                teams: [
-                    { rank: 1, name: 'Inter Milan', played: 38, won: 29, drawn: 7, lost: 2, gd: 67, points: 94 },
-                    { rank: 2, name: 'AC Milan', played: 38, won: 22, drawn: 9, lost: 7, gd: 27, points: 75 },
-                    { rank: 3, name: 'Juventus', played: 38, won: 19, drawn: 14, lost: 5, gd: 23, points: 71 },
-                    { rank: 4, name: 'Bologna', played: 38, won: 18, drawn: 14, lost: 6, gd: 22, points: 68 }
-                ]
-            }
-        };
-
-        // Hiển thị ngày
         document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN', { 
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
         });
 
-        // Tải bảng xếp hạng từ Firebase
         async function loadRankings() {
             const container = document.getElementById('rankingsContainer');
-            container.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Đang tải bảng xếp hạng...</p></div>';
             
             try {
-                // Lấy dữ liệu từ Firebase
-                const rankingsSnapshot = await getDocs(collection(db, "rankings"));
-                const rankingsData = {};
-                rankingsSnapshot.forEach(doc => {
-                    rankingsData[doc.id] = doc.data();
-                });
+                const snapshot = await getDocs(collection(db, "rankings"));
+                
+                if (snapshot.empty) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Chưa có bảng xếp hạng</h3>
+                            <p>Bảng xếp hạng sẽ được cập nhật sớm!</p>
+                        </div>
+                    `;
+                    return;
+                }
                 
                 let html = '';
-                
-                for (const league of defaultLeagues) {
-                    const ranking = rankingsData[league.id] || defaultRankings[league.id];
-                    
-                    if (ranking && ranking.teams && ranking.teams.length > 0) {
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.teams && data.teams.length > 0) {
                         html += `
                             <div class="league-section">
                                 <div class="league-title">
-                                    <span>${league.name}</span>
-                                    <span class="league-season">Mùa giải ${league.season}</span>
+                                    <span>${escapeHtml(data.name || doc.id)}</span>
+                                    <span class="league-season">Mùa giải ${escapeHtml(data.season || '2024/25')}</span>
                                 </div>
                                 <div class="standing-table">
                                     <table>
@@ -245,16 +387,16 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            ${ranking.teams.map(team => `
+                                            ${data.teams.map(team => `
                                                 <tr>
-                                                    <td>${team.rank}</td>
+                                                    <td>${team.rank || team.position || 0}</td>
                                                     <td>${escapeHtml(team.name)}</td>
-                                                    <td>${team.played}</td>
-                                                    <td>${team.won}</td>
-                                                    <td>${team.drawn}</td>
-                                                    <td>${team.lost}</td>
-                                                    <td>${team.gd}</td>
-                                                    <td>${team.points}</td>
+                                                    <td>${team.played || 0}</td>
+                                                    <td>${team.won || 0}</td>
+                                                    <td>${team.drawn || 0}</td>
+                                                    <td>${team.lost || 0}</td>
+                                                    <td>${team.gd || 0}</td>
+                                                    <td>${team.points || 0}</td>
                                                 </tr>
                                             `).join('')}
                                         </tbody>
@@ -263,7 +405,7 @@
                             </div>
                         `;
                     }
-                }
+                });
                 
                 if (html === '') {
                     container.innerHTML = `
@@ -278,7 +420,7 @@
                 }
                 
             } catch (error) {
-                console.error("Lỗi tải bảng xếp hạng:", error);
+                console.error("Lỗi:", error);
                 container.innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>
@@ -291,23 +433,16 @@
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+            return String(str).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
-        // ========== KIỂM TRA ĐĂNG NHẬP ==========
         onAuthStateChanged(auth, (user) => {
             const navAuth = document.getElementById('nav-auth');
             const navAdmin = document.getElementById('nav-admin');
-            
             if (navAuth) {
                 if (user) {
                     const isAdmin = ADMIN_EMAILS.includes(user.email);
-                    navAuth.innerHTML = `
-                        <div class="user-dropdown">
-                            <span class="user-name">${user.email.split('@')[0]} (${isAdmin ? 'Admin' : 'User'})</span>
-                            <button onclick="logout()" class="logout-btn-header">Đăng xuất</button>
-                        </div>
-                    `;
+                    navAuth.innerHTML = `<div class="user-dropdown"><span class="user-name">${user.email.split('@')[0]} (${isAdmin ? 'Admin' : 'User'})</span><button onclick="logout()" class="logout-btn-header">Đăng xuất</button></div>`;
                     if (navAdmin && isAdmin) navAdmin.style.display = 'block';
                 } else {
                     navAuth.innerHTML = '<a href="login.html" class="login-btn">ĐĂNG NHẬP</a>';
@@ -316,12 +451,8 @@
             }
         });
 
-        window.logout = async function() {
-            await signOut(auth);
-            window.location.href = 'index.html';
-        };
-
-        // Tải bảng xếp hạng
+        window.logout = async function() { await signOut(auth); window.location.href = 'index.html'; };
+        
         loadRankings();
     </script>
 </body>
