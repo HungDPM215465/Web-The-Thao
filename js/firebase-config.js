@@ -84,7 +84,6 @@ export async function deleteNews(newsId) {
 }
 
 // ========== COMMENT FUNCTIONS ==========
-// Lấy bình luận theo bài viết - LẤY TẤT CẢ BÌNH LUẬN (kể cả pending)
 export async function getCommentsByNews(newsId) {
     try {
         const q = query(

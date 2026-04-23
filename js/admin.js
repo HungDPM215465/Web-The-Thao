@@ -7,13 +7,10 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/fi
 import { collection, getDocs, doc, updateDoc, deleteDoc, addDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const ADMIN_EMAILS = ["admin@thethao.com", "kietle123vn@gmail.com"];
-
-// Biến lưu trữ dữ liệu thống kê
 let allNewsData = [];
 let allCommentsData = [];
 let currentChart = null;
 
-// ========== ĐỊNH NGHĨA CÁC HÀM GLOBAL TRƯỚC ==========
 window.loadPage = function(page) {
     const content = document.getElementById('page-content');
     const title = document.getElementById('page-title');
